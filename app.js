@@ -196,7 +196,10 @@
       const imageMarkup = art
         ? '<img src="' + art.src + '" alt="Portrait representing ' + escapeHtml(label) + '" class="' + art.className + '" loading="lazy" decoding="async"><span class="image-credit">' + escapeHtml(art.credit) + '</span>'
         : '<div class="candidate-placeholder" aria-hidden="true"><span>THE<br>PEOPLE\'S<br>PICK?</span><b>✳</b></div>';
-      const stateLabel = currentPoll?.status === "closed" ? "POLL CLOSED" : alreadyVoted ? "ALREADY VOTED" : "CHOOSE THIS LEGEND ↗";
+      const now = Date.now();
+      const notStarted = currentPoll?.starts_at && now < new Date(currentPoll.starts_at).getTime();
+      const ended = currentPoll?.ends_at && now >= new Date(currentPoll.ends_at).getTime();
+      const stateLabel = currentPoll?.status === "closed" || ended ? "POLL CLOSED" : notStarted ? "NOT STARTED" : alreadyVoted ? "ALREADY VOTED" : "CHOOSE THIS LEGEND ↗";
       return '<button class="candidate-card" type="button" data-option-id="' + escapeHtml(option.id) + '" ' + (alreadyVoted ? "disabled" : "") + '>' +
         '<span class="candidate-card-top"><span>CONTENDER 0' + (index + 1) + '</span><span class="candidate-card-mark">✳</span></span>' +
         '<span class="candidate-image-wrap">' + imageMarkup + '</span>' +
@@ -229,7 +232,7 @@
 
     if (pollError) {
       candidateGrid.innerHTML = '<div class="empty-card">This poll could not be loaded. Please try again.</div>';
-      showError(pollError.message);
+      showError("The poll is temporarily unavailable. Please try again later.");
       return;
     }
     if (!poll) {
@@ -254,7 +257,7 @@
 
     if (optionsResult.error || votedResult.error) {
       candidateGrid.innerHTML = '<div class="empty-card">The choices could not be loaded. Please refresh and try again.</div>';
-      showError((optionsResult.error || votedResult.error).message);
+      showError("The poll choices could not be loaded. Please refresh and try again.");
       return;
     }
 
