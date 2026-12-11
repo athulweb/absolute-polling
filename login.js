@@ -38,7 +38,7 @@
   async function initialise() {
     showIntendedChoice();
     const { data, error } = await client.auth.getSession();
-    if (error) showError(error.message);
+    if (error) showError("Your sign-in status could not be checked. Please refresh and try again.");
     if (data.session) {
       location.replace(safeNext());
       return;
@@ -56,7 +56,7 @@
       options: { redirectTo, queryParams: { prompt: "select_account" } }
     });
     if (error) {
-      showError(error.message);
+      showError("Google sign-in could not be started. Please try again. If the problem continues, check the Google provider configuration.");
       button.disabled = false;
       label.textContent = "CONTINUE WITH GOOGLE";
     }
