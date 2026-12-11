@@ -75,3 +75,25 @@ Open `http://localhost:3000`.
 
 - George Washington — Gilbert Stuart portrait hosted on Wikimedia Commons; public-domain work.
 - Thunchaththu Ezhuthachan — portrait by Rjwarrier, Wikimedia Commons, CC BY-SA 4.0. Attribution is included on the page.
+
+## Private admin analytics
+
+The admin dashboard is served at /admin/. It shows registered Supabase accounts, unique browser visitors, today's unique visitors, top countries, top states/regions, and a 30-day visitor chart.
+
+Cloudflare Pages Functions under functions/api/ collect only Cloudflare's approximate country and region values. The browser receives a random first-party visitor cookie; the server hashes it with VISITOR_HASH_SALT before storing it. No IP address, exact location, city, email, or vote choice is stored in the visitor analytics table. Counts are approximate: one browser profile is not necessarily one person, and cookie deletion or a different device can create another visitor ID.
+
+### Required Cloudflare Pages environment variables
+
+Set these for Production in Cloudflare Pages → Settings → Environment variables. Mark secrets as encrypted secrets:
+
+- SUPABASE_URL: https://kghjfmjesteazykhiglw.supabase.co
+- SUPABASE_SECRET_KEY: the Supabase secret API key (never the publishable key).
+- ADMIN_PASSWORD: choose a new, unique admin password. Do not reuse a password posted in a chat or committed to Git.
+- ADMIN_SESSION_SECRET: a random secret of at least 32 bytes.
+- VISITOR_HASH_SALT: a different random secret of at least 32 bytes.
+
+Generate random values locally with openssl rand -hex 32. Do not commit them to the repository or paste them into source files.
+
+The database setup is in database/admin-analytics.sql and has already been applied to the connected production Supabase project. The visitor table is not readable by anon/authenticated roles; only the server-side secret-key function can access it.
+
+For additional protection, configure a Cloudflare rate-limiting rule for /api/admin/login (for example, a small number of attempts per IP over a short window). After setting the environment variables, trigger a new Pages deployment and test /api/track and /admin/.
