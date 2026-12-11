@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4ebd8">
+  <meta name="description" content="Sign in with Google to participate in Absolute Polling.">
+  <title>Sign in — ABSOLUTE POLLING</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="/supabase-config.js"></script>
+  <script defer src="/login.js"></script>
+</head>
+<body class="login-page">
+  <main class="login-wrap">
+    <a class="brand login-brand" href="/" aria-label="Absolute Polling home">
+      <span class="brand-mark">AP<span>↗</span></span>
+      <span class="brand-name">ABSOLUTE<br><b>POLLING.</b></span>
+    </a>
+    <section class="login-card">
+      <div class="login-kicker"><span class="eyebrow-square"></span> YOUR VOTE. YOUR CALL.</div>
+      <h1>ONE ACCOUNT.<br><span>ONE VOTE.</span></h1>
+      <p class="login-description">Sign in with Google to participate. Your vote is counted privately; the overall results stay public.</p>
+      <p id="login-selection" class="login-selection" hidden></p>
+      <button id="google-login" class="google-button" type="button" disabled>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.93c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.4 37.98 46.98 31.94 46.98 24.55z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.73-6c-2.14 1.45-4.89 2.3-8.17 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/><path fill="#FBBC05" d="M10.53 28.59a14.4 14.4 0 0 1 0-9.18l-7.98-6.19a23.9 23.9 0 0 0 0 21.56l7.98-6.19z"/><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/></svg>
+        <span id="google-label">CONTINUE WITH GOOGLE</span>
+      </button>
+      <p id="login-error" class="login-error" hidden role="alert"></p>
+      <p class="login-footnote">Your account is used to enforce one vote per poll. Your individual vote is not shown publicly.</p>
+    </section>
+    <div class="login-links"><a href="/">← BACK TO THE POLL</a><a href="/privacy/">PRIVACY POLICY</a></div>
+    <span class="login-bottom-mark">ABSOLUTE POLLING / 001</span>
+  </main>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4ebd8">
+  <meta name="description" content="Two legends. One question. The internet decides. Cast your vote in Absolute Polling.">
+  <title>ABSOLUTE POLLING — The internet decides</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="/supabase-config.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Absolute Polling home">
+        <span class="brand-mark">AP<span>↗</span></span>
+        <span class="brand-name">ABSOLUTE<br><b>POLLING.</b></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#vote-section">VOTE <span>01</span></a>
+        <a href="#vote-section" id="participate-link">PARTICIPATE <span>02</span></a>
+        <a href="#results-section">RESULTS <span>03</span></a>
+      </nav>
+      <div id="account-area" class="account-area" aria-live="polite">
+        <span class="account-status"><i></i> CHECKING SESSION</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="leader-strip" aria-label="Current poll leader" aria-live="polite">
+        <span class="strip-tag"><i></i> LIVE UPDATE</span>
+        <div class="ticker-window">
+          <div id="leader-ticker" class="ticker-track">
+            <span>THE INTERNET IS DECIDING</span><span class="ticker-star">✳</span>
+            <span>THE INTERNET IS DECIDING</span><span class="ticker-star">✳</span>
+            <span>THE INTERNET IS DECIDING</span><span class="ticker-star">✳</span>
+          </div>
+        </div>
+        <span class="strip-poll">POLL Nº 001</span>
+      </section>
+
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-square"></span> A VERY SERIOUS INTERNET QUESTION</div>
+          <h1 id="hero-title">THE INTERNET<br>HAS A <span>QUESTION.</span></h1>
+          <p class="hero-description">Two legends. One question. The internet decides. Pick your side and see where the public stands.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#vote-section">CAST YOUR VOTE <span>↗</span></a>
+            <a class="button button-secondary" href="#results-section">SEE THE RESULTS <span>↓</span></a>
+          </div>
+          <div class="hero-note"><span class="note-star">✳</span> ONE ACCOUNT. ONE VOTE. PUBLIC RESULTS.</div>
+        </div>
+        <div class="hero-stamp" aria-label="Public opinion, not a scientific survey">
+          <div class="stamp-ring"><span>THE PEOPLE'S</span><b>CHOICE</b><span>DEMOCRACY, BUT MAKE IT MEMES</span></div>
+          <span class="stamp-spark">✳</span>
+        </div>
+        <div class="hero-index">AP / 001<br>EST. ON THE INTERNET</div>
+      </section>
+
+      <section class="vote-section section-block" id="vote-section" aria-labelledby="poll-heading">
+        <div class="section-topline">
+          <span class="section-label"><span>01</span> THE MAIN EVENT</span>
+          <span id="poll-count" class="tiny-counter">LOADING POLL…</span>
+        </div>
+        <div class="section-heading-row">
+          <div>
+            <p class="micro-label">PICK YOUR LEGEND</p>
+            <h2 id="poll-heading">MAKE YOUR<br><span>CHOICE.</span></h2>
+          </div>
+          <div class="section-aside"><p id="poll-question">Loading the public poll…</p><span>No complicated rules. Just choose the one you back.</span></div>
+        </div>
+        <div id="poll-switcher" class="poll-switcher" hidden aria-label="Choose a poll"></div>
+        <div id="candidate-grid" class="candidate-grid" aria-live="polite">
+          <div class="loading-card"><span class="spinner"></span> Getting the candidates ready…</div>
+        </div>
+        <div class="vote-footnote"><span>↳</span> TAP A CARD TO PARTICIPATE. YOU CAN ONLY VOTE ONCE PER ACCOUNT.</div>
+      </section>
+
+      <section class="results-section section-block" id="results-section" aria-labelledby="results-title">
+        <div class="section-topline">
+          <span class="section-label"><span>02</span> THE PUBLIC VERDICT</span>
+          <span class="public-tag"><i></i> VISIBLE TO EVERYONE</span>
+        </div>
+        <div class="results-layout">
+          <div class="results-intro">
+            <p class="micro-label">THE NUMBERS DON'T LIE*</p>
+            <h2 id="results-title">THE<br><span>SCOREBOARD.</span></h2>
+            <p>Live percentages from every recorded vote. You don't need an account to see where things stand.</p>
+            <small>*The internet is not a scientific institution.</small>
+          </div>
+          <div class="scoreboard" id="results-content" aria-live="polite">
+            <div class="results-loading"><span class="spinner"></span> Counting the votes…</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="participate-banner">
+        <div class="banner-copy">
+          <span class="micro-label">YOUR TURN</span>
+          <h2>DON'T JUST<br><span>SCROLL.</span> PARTICIPATE.</h2>
+        </div>
+        <button class="button button-ink" id="participate-button" type="button">I'M IN <span>↗</span></button>
+        <span class="banner-mark" aria-hidden="true">AP!</span>
+      </section>
+
+      <div id="notice" class="notice" hidden role="status"></div>
+      <div id="error" class="notice notice-error" hidden role="alert"></div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-brand">ABSOLUTE POLLING<span>®</span></div>
+      <p>Two legends. One question. The internet decides.</p>
+      <div class="footer-links"><a href="/privacy/">PRIVACY</a><span>© <span id="year"></span> AP</span></div>
+      <div class="image-credits">Image credits: George Washington — <a href="https://commons.wikimedia.org/wiki/File:Gilbert_Stuart_Williamstown_Portrait_of_George_Washington.png" target="_blank" rel="noopener">Gilbert Stuart</a> (public domain); Ezhuthachan — <a href="https://commons.wikimedia.org/wiki/File:Thunchath_Ezhuthachan.jpg" target="_blank" rel="noopener">Rjwarrier</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</div>
+    </footer>
+  </div>
+
+  <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-title">
+    <form method="dialog" class="dialog-form">
+      <div class="dialog-topline"><span>FINAL CHECK</span><button class="dialog-close" value="cancel" aria-label="Close confirmation">×</button></div>
+      <p class="micro-label">YOU'RE ABOUT TO VOTE FOR</p>
+      <h2 id="confirm-title">YOUR PICK.</h2>
+      <p class="dialog-copy" id="confirm-copy">Your vote is final. Ready to lock it in?</p>
+      <div class="dialog-actions">
+        <button class="button button-primary" id="confirm-vote" type="button">CONFIRM VOTE <span>↗</span></button>
+        <button class="button button-secondary" value="cancel" type="submit">GO BACK</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
