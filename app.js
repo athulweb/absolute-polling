@@ -34,9 +34,9 @@
       credit: "Edited image"
     },
     ezhuthachan: {
-      src: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Thunchath_Ezhuthachan.jpg/960px-Thunchath_Ezhuthachan.jpg",
+      src: "https://absolute-polling.pages.dev/Ezhuthachan.webp",
       className: "image-ezhuthachan",
-      credit: "Portrait by Rjwarrier · CC BY-SA 4.0"
+      credit: "Edited and AI used"
     }
   };
 
