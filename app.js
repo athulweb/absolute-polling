@@ -29,9 +29,9 @@
 
   const ART = {
     washington: {
-      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Gilbert_Stuart_Williamstown_Portrait_of_George_Washington.png/960px-Gilbert_Stuart_Williamstown_Portrait_of_George_Washington.png",
+      src: "https://absolute-polling.pages.dev/Washington.webp",
       className: "image-washington",
-      credit: "Portrait by Gilbert Stuart · Public domain"
+      credit: "Edited image"
     },
     ezhuthachan: {
       src: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Thunchath_Ezhuthachan.jpg/960px-Thunchath_Ezhuthachan.jpg",
