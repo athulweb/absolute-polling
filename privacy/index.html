@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4ebd8">
-  <meta name="description" content="Privacy Policy for Absolute Polling. Learn what information is used to sign in and cast a vote.">
+  <meta name="description" content="Privacy information for Absolute Polling.">
   <title>Privacy Policy — ABSOLUTE POLLING</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,55 +13,64 @@
 </head>
 <body>
   <div class="site-shell privacy-shell">
-    <header class="topbar">
-      <a class="brand" href="/" aria-label="Absolute Polling home"><span class="brand-mark">AP<span>↗</span></span><span class="brand-name">ABSOLUTE<br><b>POLLING.</b></span></a>
-      <a class="privacy-back" href="/">BACK TO POLL ↗</a>
+    <header class="privacy-topbar">
+      <a class="brand" href="/" aria-label="Absolute Polling home">
+        <span class="brand-mark">AP<span>↗</span></span>
+        <span class="brand-name">ABSOLUTE<br><b>POLLING.</b></span>
+      </a>
+      <a class="privacy-back" href="/">← BACK TO POLL</a>
     </header>
-    <main class="privacy-content">
-      <span class="eyebrow">YOUR PRIVACY MATTERS</span>
-      <h1>Privacy Policy</h1>
-      <p class="privacy-updated">Last updated: 11 December 2026</p>
-      <p>This Privacy Policy explains how Absolute Polling ("we", "us", or "the service") handles information when you use this website.</p>
 
-      <h2>1. Information we handle</h2>
+    <main class="privacy-content">
+      <p class="micro-label">YOUR DATA. YOUR CHOICE.</p>
+      <h1>PRIVACY<br><span>POLICY.</span></h1>
+      <p class="privacy-updated">Last updated: 11 December 2026</p>
+
+      <p>This policy explains how Absolute Polling handles information when you visit the website, sign in, or submit a vote.</p>
+
+      <h2>1. Information we process</h2>
       <ul>
-        <li><strong>Account information:</strong> When you sign in with Google, Google provides basic account information such as your name, email address, and profile image, subject to the permissions shown during sign-in. We use account information to identify your account and display your signed-in status.</li>
-        <li><strong>Voting information:</strong> When you submit a vote, we store the poll and selected option together with an account identifier. This is needed to record the vote, calculate results, and prevent the same account from voting more than once in a poll.</li>
-        <li><strong>Technical information:</strong> Our hosting, authentication, and infrastructure providers may process technical data such as device, browser, network, and server-log information to operate and protect the service. We do not use this policy to claim that those providers collect no such data.</li>
+        <li><strong>Google account information:</strong> when you choose Google sign-in, Google and Supabase Auth process account information such as your email address, display name, profile image, and provider account identifier.</li>
+        <li><strong>Profile information:</strong> the service may store your display name and profile image in its Supabase profile record.</li>
+        <li><strong>Voting information:</strong> the database stores your account identifier, the poll, your selected option, and the time the vote was recorded. This is used to enforce one vote per account.</li>
+        <li><strong>Technical information:</strong> the hosting and service providers may process standard connection, security, and diagnostic information when your browser requests the site.</li>
       </ul>
 
-      <h2>2. How we use information</h2>
-      <p>We use information to sign you in, maintain your account session, accept and count votes, enforce the one-account-one-vote rule, show poll results, troubleshoot problems, and protect the service from misuse.</p>
+      <h2>2. How votes and results are displayed</h2>
+      <p>Individual vote records are not displayed to visitors. The public scoreboard displays aggregate counts and percentages for each option only. The service stores a link between a vote and the signed-in account so it can prevent duplicate votes and protect poll integrity. Therefore, votes should not be described as anonymous to the service operators.</p>
 
-      <h2>3. Whether votes are public</h2>
-      <p>Poll results may show totals for each option. Your individual vote and the account identity associated with it are not intended to be displayed publicly. The service must retain the vote record internally to enforce voting rules and calculate results.</p>
+      <h2>3. Why information is used</h2>
+      <ul>
+        <li>To authenticate users through Google.</li>
+        <li>To record and enforce one vote per account for the poll.</li>
+        <li>To calculate and display aggregate public results.</li>
+        <li>To maintain, secure, troubleshoot, and improve the service.</li>
+      </ul>
 
       <h2>4. Service providers</h2>
-      <p>The service relies on third-party providers, including Google for sign-in, Supabase for authentication and database services, and Vercel for website hosting and delivery. These providers may process information as needed to provide their services and under their own privacy terms. We do not control their independent practices.</p>
+      <p>Absolute Polling uses Supabase for authentication and database services and Cloudflare Pages for website hosting. The sign-in flow uses Google. The website may also load fonts from Google Fonts, the Supabase JavaScript client from jsDelivr, and candidate images from Wikimedia Commons. These providers may process request information under their own privacy terms.</p>
 
-      <h2>5. Storage and retention</h2>
-      <p>Account and vote records are stored in the service's backend. We retain them for as long as reasonably necessary to operate polls, preserve accurate results, and prevent duplicate voting, unless a deletion request or applicable requirement calls for a change. Technical logs may be retained by service providers according to their own policies.</p>
+      <h2>5. Retention and deletion requests</h2>
+      <p>Account and vote records are retained while needed to operate the poll, enforce the one-vote rule, maintain result integrity, and address security or legal requirements. Removing a profile or requesting account deletion may not automatically remove a vote record if retaining a minimal record is necessary to protect the poll from duplicate voting. Contact the project maintainer to ask about access or deletion options.</p>
 
-      <h2>6. Your choices and privacy requests</h2>
-      <p>You can stop using the service and sign out. To ask a question about your information or request account/data deletion, contact us using either address below. We may need to verify that the request relates to your account. Deleting a vote may affect poll totals and the ability to enforce the one-vote rule; we will explain any relevant impact before processing a request.</p>
+      <h2>6. Security</h2>
+      <p>The service uses Supabase authentication and database access controls. Public visitors can read aggregate result information, not individual vote records. No internet service can guarantee absolute security, so please use care when accessing your account on shared devices.</p>
 
       <h2>7. Children's privacy</h2>
-      <p>This service is not designed to collect information from children below the minimum age required to use Google accounts or applicable services in their region. If you believe a child has provided information inappropriately, contact us so we can review the request.</p>
+      <p>Absolute Polling is not designed to encourage children to share unnecessary personal information. If you believe a child has provided personal information and would like it reviewed, contact the project maintainer using the contact route below.</p>
 
-      <h2>8. Security</h2>
-      <p>We use access controls and the security features provided by our infrastructure to help protect information. No online service can guarantee absolute security.</p>
+      <h2>8. Changes to this policy</h2>
+      <p>This policy may be updated when the service or its data practices change. The latest version will be published on this page with an updated date.</p>
 
-      <h2>9. Changes to this policy</h2>
-      <p>We may update this policy when the service changes. The "Last updated" date above indicates when the policy was most recently revised. Continued use after an update means the revised policy is available for your review.</p>
-
-      <h2>10. Contact</h2>
-      <p>For privacy questions or requests, contact:</p>
-      <ul class="contact-list">
-        <li><a href="mailto:athul.is.back.now@gmail.com">athul.is.back.now@gmail.com</a></li>
-        <li><a href="mailto:aflahalungal77@gmail.com">aflahalungal77@gmail.com</a></li>
-      </ul>
+      <h2>9. Contact</h2>
+      <p>For privacy questions or requests, contact the project maintainer through the <a href="https://github.com/athulweb" target="_blank" rel="noopener noreferrer">maintainer's GitHub profile</a>. Please do not post private account details or personal information in public repository issues.</p>
     </main>
-    <footer class="footer"><span>© <span id="year">2026</span> ABSOLUTE POLLING</span><a href="/">Back to home</a></footer>
+
+    <footer class="footer">
+      <div class="footer-brand">ABSOLUTE POLLING<span>®</span></div>
+      <p>Two legends. One question. The internet decides.</p>
+      <div class="footer-links"><a href="/">HOME</a><span>© <span id="year">2026</span> AP</span></div>
+    </footer>
   </div>
 </body>
 </html>

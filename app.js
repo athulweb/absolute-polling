@@ -48,6 +48,7 @@
   let pendingOptionId = "";
   let submitting = false;
   let resultsTimer = null;
+  let resultsLoading = false;
 
   $("#year").textContent = new Date().getFullYear();
 
@@ -67,6 +68,21 @@
     errorBox.textContent = message;
     errorBox.hidden = !message;
     notice.hidden = true;
+  }
+
+  function safeErrorMessage(error, fallback) {
+    const message = String(error?.message || "").toLowerCase();
+    const code = String(error?.code || "");
+    if (code === "23505" || message.includes("already voted")) {
+      return "This account has already voted in this poll.";
+    }
+    if (message.includes("not open") || message.includes("closed")) {
+      return "Voting is closed. You can still view the final results.";
+    }
+    if (message.includes("authentication required") || message.includes("jwt")) {
+      return "Your sign-in session may have expired. Please sign in again.";
+    }
+    return fallback;
   }
 
   function clearMessages() {
@@ -133,29 +149,34 @@
   async function loadPollCards() {
     const { data, error } = await client.from("polls")
       .select("id,slug,title,description,status,starts_at,ends_at")
-      .eq("status", "published")
-      .order("created_at", { ascending: false });
+      .eq("slug", "washington-vs-ezhuthachan")
+      .in("status", ["published", "closed"])
+      .maybeSingle();
 
     if (error) {
       pollCount.textContent = "POLL OFFLINE";
       candidateGrid.innerHTML = '<div class="empty-card">We could not load the poll. Please refresh and try again.</div>';
-      showError(error.message);
+      showError("The poll is temporarily unavailable. Please try again later.");
       return [];
     }
 
-    availablePolls = data || [];
-    pollCount.textContent = String(availablePolls.length).padStart(2, "0") + (availablePolls.length === 1 ? " ACTIVE POLL" : " ACTIVE POLLS");
-    if (!availablePolls.length) {
-      candidateGrid.innerHTML = '<div class="empty-card">No polls are open right now. Come back when the next question drops.</div>';
-      resultsContent.innerHTML = '<p class="results-empty">No published poll is available yet.</p>';
+    availablePolls = data ? [data] : [];
+    pollCount.textContent = data
+      ? (data.status === "closed" ? "01 CLOSED POLL" : "01 ACTIVE POLL")
+      : "POLL UNAVAILABLE";
+
+    if (!data) {
+      candidateGrid.innerHTML = '<div class="empty-card">The poll is not available right now.</div>';
+      resultsContent.innerHTML = '<p class="results-empty">No public results are available.</p>';
       updateTicker([], 0);
       return [];
     }
+
     updatePollSwitcher();
     return availablePolls;
   }
 
-  function candidateArt(label) {
+    function candidateArt(label) {
     const normalized = String(label || "").toLowerCase();
     if (normalized.includes("washington")) return ART.washington;
     if (normalized.includes("ezhuth")) return ART.ezhuthachan;
@@ -175,7 +196,10 @@
       const imageMarkup = art
         ? '<img src="' + art.src + '" alt="Portrait representing ' + escapeHtml(label) + '" class="' + art.className + '" loading="lazy" decoding="async"><span class="image-credit">' + escapeHtml(art.credit) + '</span>'
         : '<div class="candidate-placeholder" aria-hidden="true"><span>THE<br>PEOPLE\'S<br>PICK?</span><b>✳</b></div>';
-      const stateLabel = alreadyVoted ? "VOTING CLOSED FOR YOU" : "CHOOSE THIS LEGEND ↗";
+      const now = Date.now();
+      const notStarted = currentPoll?.starts_at && now < new Date(currentPoll.starts_at).getTime();
+      const ended = currentPoll?.ends_at && now >= new Date(currentPoll.ends_at).getTime();
+      const stateLabel = currentPoll?.status === "closed" || ended ? "POLL CLOSED" : notStarted ? "NOT STARTED" : alreadyVoted ? "ALREADY VOTED" : "CHOOSE THIS LEGEND ↗";
       return '<button class="candidate-card" type="button" data-option-id="' + escapeHtml(option.id) + '" ' + (alreadyVoted ? "disabled" : "") + '>' +
         '<span class="candidate-card-top"><span>CONTENDER 0' + (index + 1) + '</span><span class="candidate-card-mark">✳</span></span>' +
         '<span class="candidate-image-wrap">' + imageMarkup + '</span>' +
@@ -204,11 +228,11 @@
     candidateGrid.innerHTML = '<div class="loading-card"><span class="spinner"></span> Getting the candidates ready…</div>';
     const { data: poll, error: pollError } = await client.from("polls")
       .select("id,slug,title,description,status,starts_at,ends_at")
-      .eq("slug", slug).eq("status", "published").maybeSingle();
+      .eq("slug", slug).in("status", ["published", "closed"]).maybeSingle();
 
     if (pollError) {
       candidateGrid.innerHTML = '<div class="empty-card">This poll could not be loaded. Please try again.</div>';
-      showError(pollError.message);
+      showError("The poll is temporarily unavailable. Please try again later.");
       return;
     }
     if (!poll) {
@@ -233,26 +257,35 @@
 
     if (optionsResult.error || votedResult.error) {
       candidateGrid.innerHTML = '<div class="empty-card">The choices could not be loaded. Please refresh and try again.</div>';
-      showError((optionsResult.error || votedResult.error).message);
+      showError("The poll choices could not be loaded. Please refresh and try again.");
       return;
     }
 
     const now = Date.now();
     const notStarted = poll.starts_at && now < new Date(poll.starts_at).getTime();
     const ended = poll.ends_at && now >= new Date(poll.ends_at).getTime();
-    alreadyVoted = Boolean(votedResult.data) || Boolean(ended) || Boolean(notStarted);
-    renderCandidates(optionsResult.data || []);
-
-    if (notStarted) showNotice("Voting has not started yet. You can still view the public results below.");
-    else if (ended) showNotice("Voting is closed. The final public results are below.");
+    alreadyVoted = poll.status === "closed" || Boolean(votedResult.data) || Boolean(ended) || Boolean(notStarted);
+    if (poll.status === "closed" || ended) showNotice("Voting is closed. The final public results are below.");
+    else if (notStarted) showNotice("Voting has not started yet. You can still view the public results below.");
     else if (currentUser && Boolean(votedResult.data)) showNotice("Your vote is already recorded. Thanks for participating!");
     else if (!currentUser) showNotice("Viewing as a guest. Public results are open to everyone; sign in when you're ready to vote.");
 
+    const expectedLabels = new Set(["washington", "ezhuthachan"]);
+    const loadedOptions = optionsResult.data || [];
+    if (loadedOptions.length !== 2 || loadedOptions.some((option) => !expectedLabels.has(String(option.label || "").trim().toLowerCase()))) {
+      candidateGrid.innerHTML = '<div class="empty-card">The poll choices are not configured correctly. Please contact the project owner.</div>';
+      showError("The poll must contain exactly Washington and Ezhuthachan.");
+      return;
+    }
+
+    renderCandidates(loadedOptions);
     await loadResults(poll.id);
 
-    if (pendingChoiceId && currentUser && !alreadyVoted) {
-      const intendedOption = currentOptions.find((option) => option.id === pendingChoiceId);
-      if (intendedOption) requestVoteConfirmation(intendedOption.id);
+    if (pendingChoiceId && currentUser) {
+      if (!alreadyVoted) {
+        const intendedOption = currentOptions.find((option) => option.id === pendingChoiceId);
+        if (intendedOption) requestVoteConfirmation(intendedOption.id);
+      }
       syncUrl(poll, true);
     }
   }
@@ -302,7 +335,16 @@
     confirmButton.innerHTML = 'CONFIRM VOTE <span>↗</span>';
 
     if (error) {
-      showError(error.message);
+      if (String(error.code) === "23505" || String(error.message || "").toLowerCase().includes("already voted")) {
+        alreadyVoted = true;
+        pendingOptionId = "";
+        if (confirmDialog.open) confirmDialog.close();
+        renderCandidates(currentOptions);
+        showNotice("This account has already voted in this poll.");
+        await loadResults(currentPoll.id);
+        return;
+      }
+      showError(safeErrorMessage(error, "Your vote could not be submitted. Please try again."));
       return;
     }
 
@@ -315,7 +357,7 @@
     scrollTo("#results-section");
   }
 
-  function updateTicker(rows, total) {
+    function updateTicker(rows, total) {
     let message = "THE POLL IS OPEN — BE THE FIRST TO VOTE";
     if (total > 0 && rows.length) {
       const maxVotes = Math.max(...rows.map((row) => Number(row.vote_count || 0)));
@@ -328,7 +370,7 @@
   }
 
   function renderResults(rows) {
-    const total = rows.length ? Number(rows[0].total_votes || 0) : 0;
+    const total = rows.reduce((sum, row) => sum + Number(row.vote_count || 0), 0);
     updateTicker(rows, total);
 
     if (!rows.length || total === 0) {
@@ -348,21 +390,35 @@
   }
 
   async function loadResults(pollId) {
-    if (!pollId) return;
-    const { data, error } = await client.rpc("get_poll_results", { p_poll_id: pollId });
-    if (error) {
+    if (!pollId || resultsLoading) return;
+    resultsLoading = true;
+    try {
+      const { data, error } = await client.from("poll_public_results")
+        .select("option_id,option_label,display_order,vote_count")
+        .eq("poll_id", pollId)
+        .order("display_order", { ascending: true });
+
+      if (error) {
+        resultsContent.innerHTML = '<p class="results-empty">Public results are temporarily unavailable. Please try again later.</p>';
+        updateTicker([], 0);
+        console.error("Public aggregate results request failed:", error.message);
+        return;
+      }
+      renderResults(data || []);
+    } catch (error) {
       resultsContent.innerHTML = '<p class="results-empty">Public results are temporarily unavailable. Please try again later.</p>';
-      updateTicker([], 0);
-      console.error("Public results request failed:", error.message);
-      return;
+      console.error("Public aggregate results request failed.");
+    } finally {
+      resultsLoading = false;
     }
-    renderResults(data || []);
   }
 
-  async function signOut() {
+  
+
+    async function signOut() {
     const { error } = await client.auth.signOut();
     if (error) {
-      showError(error.message);
+      showError("You could not be signed out. Please try again.");
       return;
     }
     currentUser = null;
@@ -374,7 +430,7 @@
 
   async function initialise() {
     const { data, error } = await client.auth.getSession();
-    if (error) showError(error.message);
+    if (error) showError("Your sign-in status could not be checked. Please refresh the page.");
     currentUser = data.session ? data.session.user : null;
     renderAccount();
 
