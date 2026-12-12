@@ -40,6 +40,26 @@
     }
   };
 
+
+  let currentLanguage = localStorage.getItem("ap-language") === "ml" ? "ml" : "en";
+
+  function tr(english, malayalam) {
+    return currentLanguage === "ml" ? malayalam : english;
+  }
+
+  function applyLanguage() {
+    document.documentElement.lang = currentLanguage;
+    document.querySelectorAll("[data-en][data-ml]").forEach((node) => {
+      node.textContent = node.dataset[currentLanguage === "ml" ? "ml" : "en"];
+    });
+    const toggle = $("#language-toggle");
+    if (toggle) {
+      toggle.textContent = currentLanguage === "en" ? "മലയാളം" : "English";
+      toggle.setAttribute("aria-label", currentLanguage === "en" ? "മലയാളത്തിലേക്ക് മാറ്റുക" : "Switch to English");
+      toggle.setAttribute("aria-pressed", String(currentLanguage === "ml"));
+    }
+  }
+
   let currentUser = null;
   let currentPoll = null;
   let currentOptions = [];
@@ -51,6 +71,17 @@
   let resultsLoading = false;
 
   $("#year").textContent = new Date().getFullYear();
+  applyLanguage();
+  $("#language-toggle").addEventListener("click", () => {
+    currentLanguage = currentLanguage === "en" ? "ml" : "en";
+    localStorage.setItem("ap-language", currentLanguage);
+    applyLanguage();
+    if (currentPoll) {
+      renderCandidates(currentOptions);
+      loadResults(currentPoll.id);
+    }
+    renderAccount();
+  });
 
   function escapeHtml(value) {
     return String(value ?? "").replace(/[&<>"']/g, (char) => ({
@@ -97,13 +128,13 @@
 
   function renderAccount() {
     if (!currentUser) {
-      accountArea.innerHTML = '<span class="account-status"><i></i> GUEST MODE</span><button class="account-button" id="sign-in" type="button">SIGN IN ↗</button>';
+      accountArea.innerHTML = '<span class="account-status"><i></i> ' + tr("GUEST MODE", "അതിഥി") + '</span><button class="account-button" id="sign-in" type="button">' + tr("SIGN IN ↗", "സൈൻ ഇൻ ↗") + '</button>';
       $("#sign-in").addEventListener("click", startParticipation);
       return;
     }
 
     const email = escapeHtml(currentUser.email || "Signed in");
-    accountArea.innerHTML = '<span class="account-status is-signed-in"><i></i> SIGNED IN</span><span class="account-email" title="' + email + '">' + email + '</span><button class="account-button" id="sign-out" type="button">SIGN OUT</button>';
+    accountArea.innerHTML = '<span class="account-status is-signed-in"><i></i> ' + tr("SIGNED IN", "സൈൻ ഇൻ ചെയ്തു") + '</span><span class="account-email" title="' + email + '">' + email + '</span><button class="account-button" id="sign-out" type="button">' + tr("SIGN OUT", "സൈൻ ഔട്ട്") + '</button>';
     $("#sign-out").addEventListener("click", signOut);
   }
 
@@ -128,7 +159,7 @@
       return;
     }
     scrollTo("#vote-section");
-    showNotice("You're signed in. Choose a candidate card to review and confirm your vote.");
+    showNotice(tr("You're signed in. Choose a candidate card to review and confirm your vote.", "നിങ്ങൾ സൈൻ ഇൻ ചെയ്തിട്ടുണ്ട്. ഒരു സ്ഥാനാർഥിയെ തിരഞ്ഞെടുത്ത് വോട്ട് സ്ഥിരീകരിക്കൂ."));
   }
 
   function updatePollSwitcher() {
@@ -199,9 +230,9 @@
       const now = Date.now();
       const notStarted = currentPoll?.starts_at && now < new Date(currentPoll.starts_at).getTime();
       const ended = currentPoll?.ends_at && now >= new Date(currentPoll.ends_at).getTime();
-      const stateLabel = currentPoll?.status === "closed" || ended ? "POLL CLOSED" : notStarted ? "NOT STARTED" : alreadyVoted ? "ALREADY VOTED" : "CHOOSE THIS LEGEND ↗";
+      const stateLabel = currentPoll?.status === "closed" || ended ? tr("POLL CLOSED", "വോട്ടെടുപ്പ് അവസാനിച്ചു") : notStarted ? tr("NOT STARTED", "ആരംഭിച്ചിട്ടില്ല") : alreadyVoted ? tr("ALREADY VOTED", "വോട്ട് രേഖപ്പെടുത്തി") : tr("CHOOSE THIS LEGEND ↗", "ഇവരെ തിരഞ്ഞെടുക്കൂ ↗");
       return '<button class="candidate-card" type="button" data-option-id="' + escapeHtml(option.id) + '" ' + (alreadyVoted ? "disabled" : "") + '>' +
-        '<span class="candidate-card-top"><span>CONTENDER 0' + (index + 1) + '</span><span class="candidate-card-mark">✳</span></span>' +
+        '<span class="candidate-card-top"><span>' + tr("CONTENDER", "മത്സരാർത്ഥി") + ' 0' + (index + 1) + '</span><span class="candidate-card-mark">✳</span></span>' +
         '<span class="candidate-image-wrap">' + imageMarkup + '</span>' +
         '<span class="candidate-card-bottom"><span class="candidate-name">' + escapeHtml(label) + '</span><span class="candidate-action">' + stateLabel + '</span></span>' +
         '</button>';
@@ -225,7 +256,7 @@
   async function loadPoll(slug, pendingChoiceId) {
     if (!slug) return;
     clearMessages();
-    candidateGrid.innerHTML = '<div class="loading-card"><span class="spinner"></span> Getting the candidates ready…</div>';
+    candidateGrid.innerHTML = '<div class="loading-card"><span class="spinner"></span> ' + tr("Getting the candidates ready…", "തിരഞ്ഞെടുപ്പുകൾ തയ്യാറാക്കുന്നു…") + '</div>';
     const { data: poll, error: pollError } = await client.from("polls")
       .select("id,slug,title,description,status,starts_at,ends_at")
       .eq("slug", slug).in("status", ["published", "closed"]).maybeSingle();
@@ -265,10 +296,10 @@
     const notStarted = poll.starts_at && now < new Date(poll.starts_at).getTime();
     const ended = poll.ends_at && now >= new Date(poll.ends_at).getTime();
     alreadyVoted = poll.status === "closed" || Boolean(votedResult.data) || Boolean(ended) || Boolean(notStarted);
-    if (poll.status === "closed" || ended) showNotice("Voting is closed. The final public results are below.");
-    else if (notStarted) showNotice("Voting has not started yet. You can still view the public results below.");
-    else if (currentUser && Boolean(votedResult.data)) showNotice("Your vote is already recorded. Thanks for participating!");
-    else if (!currentUser) showNotice("Viewing as a guest. Public results are open to everyone; sign in when you're ready to vote.");
+    if (poll.status === "closed" || ended) showNotice(tr("Voting is closed. The final public results are below.", "വോട്ടെടുപ്പ് അവസാനിച്ചു. അന്തിമ പൊതുഫലങ്ങൾ താഴെ കാണാം."));
+    else if (notStarted) showNotice(tr("Voting has not started yet. You can still view the public results below.", "വോട്ടെടുപ്പ് ഇതുവരെ ആരംഭിച്ചിട്ടില്ല. പൊതുഫലങ്ങൾ താഴെ കാണാം."));
+    else if (currentUser && Boolean(votedResult.data)) showNotice(tr("Your vote is already recorded. Thanks for participating!", "നിങ്ങളുടെ വോട്ട് രേഖപ്പെടുത്തിയിട്ടുണ്ട്. പങ്കെടുത്തതിന് നന്ദി!"));
+    else if (!currentUser) showNotice(tr("Viewing as a guest. Public results are open to everyone; sign in when you're ready to vote.", "നിങ്ങൾ അതിഥിയായി കാണുകയാണ്. പൊതുഫലങ്ങൾ എല്ലാവർക്കും കാണാം; വോട്ട് ചെയ്യാൻ സൈൻ ഇൻ ചെയ്യൂ."));
 
     const expectedLabels = new Set(["washington", "ezhuthachan"]);
     const loadedOptions = optionsResult.data || [];
@@ -296,7 +327,7 @@
     if (!option) return;
 
     if (alreadyVoted) {
-      showNotice("Your account has already voted in this poll. The public scoreboard is below.");
+      showNotice(tr("Your account has already voted in this poll. The public scoreboard is below.", "ഈ അക്കൗണ്ടിൽ നിന്ന് ഇതിനകം വോട്ട് രേഖപ്പെടുത്തിയിട്ടുണ്ട്. പൊതുഫലങ്ങൾ താഴെയുണ്ട്."));
       scrollTo("#results-section");
       return;
     }
@@ -314,7 +345,7 @@
     if (!option || alreadyVoted || !currentUser) return;
     pendingOptionId = optionId;
     $("#confirm-title").textContent = option.label;
-    $("#confirm-copy").textContent = "Your vote for " + option.label + " will be final for this poll. Ready to lock it in?";
+    $("#confirm-copy").textContent = currentLanguage === "ml" ? option.label + " എന്ന നിങ്ങളുടെ തിരഞ്ഞെടുപ്പ് ഈ പോളിൽ അന്തിമമായിരിക്കും. വോട്ട് സ്ഥിരീകരിക്കട്ടേ?" : "Your vote for " + option.label + " will be final for this poll. Ready to lock it in?";
     if (typeof confirmDialog.showModal === "function") confirmDialog.showModal();
     else if (window.confirm("Confirm your vote for " + option.label + "?")) submitVote();
   }
@@ -323,7 +354,7 @@
     if (submitting || !currentPoll || !pendingOptionId || !currentUser) return;
     submitting = true;
     confirmButton.disabled = true;
-    confirmButton.innerHTML = "SUBMITTING…";
+    confirmButton.innerHTML = tr("SUBMITTING…", "സമർപ്പിക്കുന്നു…");
 
     const { error } = await client.rpc("submit_vote", {
       p_poll_id: currentPoll.id,
@@ -332,7 +363,7 @@
 
     submitting = false;
     confirmButton.disabled = false;
-    confirmButton.innerHTML = 'CONFIRM VOTE <span>↗</span>';
+    confirmButton.innerHTML = tr('CONFIRM VOTE <span>↗</span>', 'വോട്ട് ഉറപ്പാക്കൂ <span>↗</span>');
 
     if (error) {
       if (String(error.code) === "23505" || String(error.message || "").toLowerCase().includes("already voted")) {
@@ -352,7 +383,7 @@
     pendingOptionId = "";
     if (confirmDialog.open) confirmDialog.close();
     renderCandidates(currentOptions);
-    showNotice("Your vote has been recorded. The public scoreboard is updating now.");
+    showNotice(tr("Your vote has been recorded. The public scoreboard is updating now.", "നിങ്ങളുടെ വോട്ട് രേഖപ്പെടുത്തി. പൊതുഫലം ഇപ്പോൾ പുതുക്കുന്നു."));
     await loadResults(currentPoll.id);
     scrollTo("#results-section");
   }
@@ -374,7 +405,7 @@
     updateTicker(rows, total);
 
     if (!rows.length || total === 0) {
-      resultsContent.innerHTML = '<p class="results-empty">No votes yet. Be the first to make a mark.</p>';
+      resultsContent.innerHTML = '<p class="results-empty">' + tr("No votes yet. Be the first to make a mark.", "ഇതുവരെ വോട്ടുകളില്ല. ആദ്യ വോട്ട് രേഖപ്പെടുത്തൂ.") + '</p>';
       return;
     }
 
@@ -385,7 +416,7 @@
         '<div class="score-track"><div class="score-fill" style="width:' + Math.max(0, Math.min(100, percent)) + '%"></div></div></div>';
     }).join("");
 
-    resultsContent.innerHTML = resultRows + '<p class="results-refresh">PUBLIC RESULTS · AUTO-REFRESH EVERY 20 SECONDS</p>';
+    resultsContent.innerHTML = resultRows + '<p class="results-refresh">' + tr("PUBLIC RESULTS · AUTO-REFRESH EVERY 20 SECONDS", "പൊതുഫലങ്ങൾ · ഓരോ 20 സെക്കൻഡിലും പുതുക്കും") + '</p>';
   }
 
   async function loadResults(pollId) {
