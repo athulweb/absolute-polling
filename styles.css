@@ -344,3 +344,48 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--red); outline-o
 
 /* Privacy policy heading accent */
 .privacy-content h1 span { color: var(--red); }
+
+
+/* About section + bilingual switch */
+.language-toggle { flex:0 0 auto; padding:8px 10px; border:var(--line); background:var(--white); box-shadow:2px 2px 0 var(--ink); font:700 .65rem "Space Grotesk",sans-serif; white-space:nowrap; transition:transform .15s,background .15s; }
+.language-toggle:hover { background:var(--yellow); transform:translate(-1px,-1px); }
+.about-section { padding-top:58px; }
+.about-kicker { color:var(--red); font:700 .58rem "Space Grotesk",sans-serif; letter-spacing:.1em; }
+.about-intro { max-width:670px; margin:32px 0 27px; }
+.about-intro h2 { margin:0; font:700 clamp(2.7rem,7vw,5.2rem)/.9 "Space Grotesk",sans-serif; letter-spacing:-.09em; }
+.about-intro > p:last-child { max-width:510px; margin:15px 0 0; color:var(--muted); font-size:.92rem; line-height:1.7; }
+.about-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+.about-card { min-width:0; padding:12px; border:3px solid var(--ink); background:var(--white); box-shadow:var(--hard-shadow); }
+.about-card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:1px 2px 11px; font:700 .57rem "Space Grotesk",sans-serif; letter-spacing:.1em; }
+.about-symbol { color:var(--red); font-size:1.2rem; }
+.about-card-image { height:235px; overflow:hidden; border:2px solid var(--ink); background:var(--paper-deep); }
+.about-card-image img { width:100%; height:100%; display:block; object-fit:cover; object-position:center 22%; }
+.about-ezhuthachan .about-card-image img { object-position:center 18%; }
+.about-card-copy { padding:17px 4px 4px; }
+.about-eyebrow { margin:0 0 8px; color:var(--red); font:700 .57rem "Space Grotesk",sans-serif; letter-spacing:.08em; }
+.about-card-copy h3 { margin:0; font:700 clamp(1.25rem,2.8vw,2rem)/1.05 "Space Grotesk",sans-serif; letter-spacing:-.065em; overflow-wrap:anywhere; }
+.about-card-copy > p:not(.about-eyebrow) { min-height:120px; margin:13px 0 17px; color:var(--muted); font-size:.84rem; line-height:1.75; }
+.about-fact { display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:12px; border-top:1px dashed #b9b09f; }
+.about-fact strong { font:700 .95rem "Space Grotesk",sans-serif; }
+.about-fact span { color:var(--muted); font:700 .52rem "Space Grotesk",sans-serif; letter-spacing:.08em; text-align:right; }
+.about-note { margin:18px 0 0; color:#8d8577; font-size:.68rem; line-height:1.65; }
+html[lang="ml"] .about-card-copy > p:not(.about-eyebrow) { font-size:.9rem; }
+@media (max-width:850px) { .topbar { flex-wrap:wrap; padding:10px 0; } .main-nav { margin-left:auto; } .language-toggle { order:2; } .account-area { order:3; } }
+@media (max-width:640px) {
+  .topbar { gap:9px; }
+  .language-toggle { margin-left:auto; padding:7px 9px; font-size:.59rem; }
+  .main-nav { order:4; width:100%; margin:0; }
+  .account-area { order:3; }
+  .about-section { padding-top:40px; }
+  .about-intro { margin:24px 0 20px; }
+  .about-intro h2 { font-size:clamp(2.5rem,12vw,3.7rem); }
+  .about-intro > p:last-child { font-size:.8rem; }
+  .about-grid { grid-template-columns:1fr; gap:15px; }
+  .about-card { padding:8px; border-width:2px; box-shadow:3px 3px 0 var(--ink); }
+  .about-card-image { height:230px; }
+  .about-card-copy { padding:14px 3px 3px; }
+  .about-card-copy > p:not(.about-eyebrow) { min-height:0; margin:11px 0 15px; font-size:.82rem; }
+  .about-fact strong { font-size:.83rem; }
+  .about-fact span { font-size:.46rem; }
+  .about-kicker { font-size:.48rem; text-align:right; }
+}
