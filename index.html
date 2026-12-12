@@ -34,10 +34,11 @@
         <span class="brand-name">ABSOLUTE<br><b>POLLING.</b></span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="#vote-section">VOTE <span>01</span></a>
-        <a href="#vote-section" id="participate-link">PARTICIPATE <span>02</span></a>
-        <a href="#results-section">RESULTS <span>03</span></a>
+        <a href="#vote-section"><span data-en="VOTE" data-ml="വോട്ട്">VOTE</span> <span>01</span></a>
+        <a href="#about-section"><span data-en="ABOUT" data-ml="ഞങ്ങളെക്കുറിച്ച്">ABOUT</span> <span>02</span></a>
+        <a href="#results-section"><span data-en="RESULTS" data-ml="ഫലങ്ങൾ">RESULTS</span> <span>03</span></a>
       </nav>
+      <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch website language">മലയാളം</button>
       <div id="account-area" class="account-area" aria-live="polite">
         <span class="account-status"><i></i> CHECKING SESSION</span>
       </div>
@@ -60,10 +61,10 @@
         <div class="hero-copy">
           <div class="eyebrow"><span class="eyebrow-square"></span> A VERY SERIOUS INTERNET QUESTION</div>
           <h1 id="hero-title">THE INTERNET<br>HAS A <span>QUESTION.</span></h1>
-          <p class="hero-description">Two legends. One question. The internet decides. Pick your side and see where the public stands.</p>
+          <p class="hero-description" data-en="Two legends. One question. The internet decides. Pick your side and see where the public stands." data-ml="രണ്ട് ഇതിഹാസങ്ങൾ. ഒരേയൊരു ചോദ്യം. തീരുമാനം നിങ്ങളുടേത്. നിങ്ങളുടെ തിരഞ്ഞെടുപ്പ് രേഖപ്പെടുത്തി പൊതുജനാഭിപ്രായം അറിയൂ.">Two legends. One question. The internet decides. Pick your side and see where the public stands.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#vote-section">CAST YOUR VOTE <span>↗</span></a>
-            <a class="button button-secondary" href="#results-section">SEE THE RESULTS <span>↓</span></a>
+            <a class="button button-primary" href="#vote-section"><span data-en="CAST YOUR VOTE" data-ml="നിങ്ങളുടെ വോട്ട് രേഖപ്പെടുത്തൂ">CAST YOUR VOTE</span> <span>↗</span></a>
+            <a class="button button-secondary" href="#results-section"><span data-en="SEE THE RESULTS" data-ml="ഫലങ്ങൾ കാണൂ">SEE THE RESULTS</span> <span>↓</span></a>
           </div>
           <div class="hero-note"><span class="note-star">✳</span> ONE ACCOUNT. ONE VOTE. PUBLIC RESULTS.</div>
         </div>
@@ -76,7 +77,7 @@
 
       <section class="vote-section section-block" id="vote-section" aria-labelledby="poll-heading">
         <div class="section-topline">
-          <span class="section-label"><span>01</span> THE MAIN EVENT</span>
+          <span class="section-label"><span>01</span> <span data-en="THE MAIN EVENT" data-ml="പ്രധാന വോട്ടെടുപ്പ്">THE MAIN EVENT</span></span>
           <span id="poll-count" class="tiny-counter">LOADING POLL…</span>
         </div>
         <div class="section-heading-row">
@@ -93,9 +94,45 @@
         <div class="vote-footnote"><span>↳</span> TAP A CARD TO PARTICIPATE. YOU CAN ONLY VOTE ONCE PER ACCOUNT.</div>
       </section>
 
+
+      <section class="about-section section-block" id="about-section" aria-labelledby="about-title">
+        <div class="section-topline">
+          <span class="section-label"><span>02</span> <span data-en="THE STORIES BEHIND THE NAMES" data-ml="ഈ പേരുകൾക്ക് പിന്നിലെ ചരിത്രം">THE STORIES BEHIND THE NAMES</span></span>
+          <span class="about-kicker" data-en="KNOW BEFORE YOU VOTE" data-ml="വോട്ട് ചെയ്യുന്നതിന് മുമ്പ് അറിയൂ">KNOW BEFORE YOU VOTE</span>
+        </div>
+        <div class="about-intro">
+          <p class="micro-label" data-en="TWO LEGENDS. TWO ERAS." data-ml="രണ്ട് ഇതിഹാസങ്ങൾ. രണ്ട് കാലഘട്ടങ്ങൾ.">TWO LEGENDS. TWO ERAS.</p>
+          <h2 id="about-title" data-en="WHO ARE THEY?" data-ml="ആരാണ് ഇവർ?">WHO ARE THEY?</h2>
+          <p data-en="You know the names. Now meet the people and the legacies behind them." data-ml="പേരുകൾ നിങ്ങൾ കേട്ടിട്ടുണ്ടാകും. ഇനി അവരുടെ ജീവിതവും സംഭാവനകളും അടുത്തറിയാം.">You know the names. Now meet the people and the legacies behind them.</p>
+        </div>
+        <div class="about-grid">
+          <article class="about-card about-washington">
+            <div class="about-card-top"><span>01 / UNITED STATES</span><span class="about-symbol">✳</span></div>
+            <div class="about-card-image"><img src="/Washington.webp" alt="Artistic portrait of George Washington" loading="lazy"></div>
+            <div class="about-card-copy">
+              <p class="about-eyebrow" data-en="THE FIRST U.S. PRESIDENT" data-ml="അമേരിക്കയുടെ ആദ്യ പ്രസിഡന്റ്">THE FIRST U.S. PRESIDENT</p>
+              <h3>George Washington</h3>
+              <p data-en="George Washington (1732–1799) was a leading commander in the American Revolutionary War and the first President of the United States, serving from 1789 to 1797. He is widely known as one of the country's Founding Fathers." data-ml="ജോർജ് വാഷിംഗ്ടൺ (1732–1799) അമേരിക്കൻ സ്വാതന്ത്ര്യസമരത്തിലെ പ്രധാന സൈനിക നേതാവും അമേരിക്കയുടെ ആദ്യ പ്രസിഡന്റുമായിരുന്നു. 1789 മുതൽ 1797 വരെ അദ്ദേഹം പ്രസിഡന്റായി സേവനമനുഷ്ഠിച്ചു. അമേരിക്കയുടെ രാഷ്ട്രസ്ഥാപകരിൽ ഒരാളായി അദ്ദേഹം അറിയപ്പെടുന്നു.">George Washington (1732–1799) was a leading commander in the American Revolutionary War and the first President of the United States, serving from 1789 to 1797. He is widely known as one of the country's Founding Fathers.</p>
+              <div class="about-fact"><strong>1789–1797</strong><span data-en="PRESIDENTIAL TERM" data-ml="പ്രസിഡന്റ് കാലഘട്ടം">PRESIDENTIAL TERM</span></div>
+            </div>
+          </article>
+          <article class="about-card about-ezhuthachan">
+            <div class="about-card-top"><span>02 / KERALA, INDIA</span><span class="about-symbol">✳</span></div>
+            <div class="about-card-image"><img src="/Ezhuthachan.webp" alt="Traditional artistic depiction of Thunchaththu Ezhuthachan" loading="lazy"></div>
+            <div class="about-card-copy">
+              <p class="about-eyebrow" data-en="A PIONEER OF MODERN MALAYALAM" data-ml="ആധുനിക മലയാളത്തിന്റെ വഴികാട്ടി">A PIONEER OF MODERN MALAYALAM</p>
+              <h3>Thunchaththu Ezhuthachan</h3>
+              <p data-en="Thunchaththu Ezhuthachan is widely regarded as the father of modern Malayalam literature. Believed to have lived in the 16th century, he helped shape Malayalam literary expression. Adhyathma Ramayanam Kilippattu is among the works traditionally attributed to him." data-ml="ആധുനിക മലയാള സാഹിത്യത്തിന്റെ പിതാവായി തുഞ്ചത്ത് എഴുത്തച്ഛൻ പൊതുവെ വിശേഷിപ്പിക്കപ്പെടുന്നു. പതിനാറാം നൂറ്റാണ്ടിൽ ജീവിച്ചിരുന്നുവെന്ന് കരുതപ്പെടുന്ന അദ്ദേഹം മലയാള സാഹിത്യഭാഷയുടെ വളർച്ചയിൽ വലിയ പങ്കുവഹിച്ചു. അദ്ദേഹത്തിന്റേതായി കരുതപ്പെടുന്ന പ്രശസ്ത കൃതികളിലൊന്നാണ് അധ്യാത്മരാമായണം കിളിപ്പാട്ട്.">Thunchaththu Ezhuthachan is widely regarded as the father of modern Malayalam literature. Believed to have lived in the 16th century, he helped shape Malayalam literary expression. Adhyathma Ramayanam Kilippattu is among the works traditionally attributed to him.</p>
+              <div class="about-fact"><strong>16TH CENTURY</strong><span data-en="ESTIMATED PERIOD" data-ml="ജീവിച്ചിരുന്ന കാലഘട്ടം">ESTIMATED PERIOD</span></div>
+            </div>
+          </article>
+        </div>
+        <p class="about-note" data-en="Historical note: Ezhuthachan's exact dates and biographical details are not firmly documented. The portrait shown is an artistic depiction, not a verified photograph." data-ml="ചരിത്രക്കുറിപ്പ്: എഴുത്തച്ഛന്റെ കൃത്യമായ കാലവും ജീവചരിത്രവിവരങ്ങളും പൂർണമായി രേഖപ്പെടുത്തിയിട്ടില്ല. ഇവിടെ കാണിക്കുന്നത് ഒരു കലാപരമായ ചിത്രീകരണമാണ്; യഥാർത്ഥ ഫോട്ടോയല്ല.">Historical note: Ezhuthachan's exact dates and biographical details are not firmly documented. The portrait shown is an artistic depiction, not a verified photograph.</p>
+      </section>
+
       <section class="results-section section-block" id="results-section" aria-labelledby="results-title">
         <div class="section-topline">
-          <span class="section-label"><span>02</span> THE PUBLIC VERDICT</span>
+          <span class="section-label"><span>03</span> <span data-en="THE PUBLIC VERDICT" data-ml="പൊതുജനവിധി">THE PUBLIC VERDICT</span></span>
           <span class="public-tag"><i></i> VISIBLE TO EVERYONE</span>
         </div>
         <div class="results-layout">
