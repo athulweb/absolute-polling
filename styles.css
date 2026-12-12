@@ -409,3 +409,10 @@ html[lang="ml"] .about-card-copy > p:not(.about-eyebrow) { font-size:.9rem; }
 .auth-divider { display:flex; align-items:center; gap:12px; margin:20px 0 14px; color:#8d8577; font:700 .53rem "Space Grotesk",sans-serif; letter-spacing:.08em; }
 .auth-divider::before,.auth-divider::after { content:""; height:1px; flex:1; background:#d8cfbd; }
 .login-status { margin:15px 0 0; padding:12px; border:1px solid #6d986f; background:#e8f0df; color:#315a38; font-size:.8rem; line-height:1.55; }
+
+
+/* Password visibility toggle */
+.password-field { position:relative; width:100%; }
+.password-field .auth-input { padding-right:70px; }
+.password-toggle { position:absolute; top:50%; right:12px; transform:translateY(-50%); padding:7px 2px; border:0; background:transparent; color:var(--red); font:700 .62rem "Space Grotesk",sans-serif; letter-spacing:.04em; cursor:pointer; }
+.password-toggle:focus-visible { outline:2px solid var(--red); outline-offset:3px; }
