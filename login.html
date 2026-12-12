@@ -42,10 +42,10 @@
         <label class="auth-label" for="email-input" data-en="EMAIL ADDRESS" data-ml="ഇമെയിൽ വിലാസം">EMAIL ADDRESS</label>
         <input id="email-input" class="auth-input" type="email" autocomplete="email" placeholder="you@example.com" required>
         <label class="auth-label" for="password-input" data-en="PASSWORD" data-ml="പാസ്‌വേഡ്">PASSWORD</label>
-        <input id="password-input" class="auth-input" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required>
+        <div class="password-field"><input id="password-input" class="auth-input" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required><button class="password-toggle" type="button" data-target="password-input" aria-label="Show password" aria-pressed="false">SHOW</button></div>
         <div id="confirm-password-wrap" hidden>
           <label class="auth-label" for="confirm-password-input" data-en="CONFIRM PASSWORD" data-ml="പാസ്‌വേഡ് വീണ്ടും നൽകുക">CONFIRM PASSWORD</label>
-          <input id="confirm-password-input" class="auth-input" type="password" autocomplete="new-password" minlength="8">
+          <div class="password-field"><input id="confirm-password-input" class="auth-input" type="password" autocomplete="new-password" minlength="8"><button class="password-toggle" type="button" data-target="confirm-password-input" aria-label="Show confirm password" aria-pressed="false">SHOW</button></div>
         </div>
         <button id="email-submit" class="email-submit" type="submit" disabled data-en="SIGN IN WITH EMAIL" data-ml="ഇമെയിൽ ഉപയോഗിച്ച് സൈൻ ഇൻ">SIGN IN WITH EMAIL</button>
       </form>
@@ -62,5 +62,18 @@
     <div class="login-links"><a href="/" data-en="← BACK TO THE POLL" data-ml="← വോട്ടെടുപ്പിലേക്ക് മടങ്ങുക">← BACK TO THE POLL</a><a href="/privacy/" data-en="PRIVACY POLICY" data-ml="സ്വകാര്യതാ നയം">PRIVACY POLICY</a></div>
     <span class="login-bottom-mark">ABSOLUTE POLLING / 001</span>
   </main>
+  <script>
+    document.querySelectorAll(".password-toggle").forEach((button) => {
+      button.addEventListener("click", () => {
+        const field = document.getElementById(button.dataset.target);
+        if (!field) return;
+        const show = field.type === "password";
+        field.type = show ? "text" : "password";
+        button.textContent = show ? "HIDE" : "SHOW";
+        button.setAttribute("aria-label", `${show ? "Hide" : "Show"} password`);
+        button.setAttribute("aria-pressed", String(show));
+      });
+    });
+  </script>
 </body>
 </html>
