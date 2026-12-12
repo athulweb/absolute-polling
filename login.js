@@ -93,7 +93,8 @@
     signInTab.hidden = true;
     signUpTab.hidden = true;
     forgotButton.hidden = true;
-    emailInput.closest(".auth-field")?.setAttribute("hidden", "");
+    emailInput.hidden = true;
+    if (emailInput.previousElementSibling) emailInput.previousElementSibling.hidden = true;
     emailInput.disabled = true;
     passwordInput.autocomplete = "new-password";
     emailSubmit.textContent = tr("UPDATE PASSWORD", "പാസ്‌വേഡ് പുതുക്കുക");
@@ -101,11 +102,12 @@
   }
 
   document.getElementById("language-toggle").addEventListener("click", () => {
+    const wasRecovery = recoveryMode;
     language = language === "en" ? "ml" : "en";
     localStorage.setItem("ap-language", language);
     applyLanguage();
-    setMode(mode === "recovery" ? "signin" : mode);
-    if (recoveryMode) setRecoveryMode();
+    if (wasRecovery) setRecoveryMode();
+    else setMode(mode);
     if (selectionBox && !selectionBox.hidden) showIntendedChoice();
   });
   signInTab.addEventListener("click", () => setMode("signin"));
@@ -158,11 +160,11 @@
           location.replace(safeNext());
           return;
         }
+        setMode("signin");
         showStatus(tr(
           "Account created. Check your inbox and confirm your email before signing in.",
           "അക്കൗണ്ട് സൃഷ്ടിച്ചു. സൈൻ ഇൻ ചെയ്യുന്നതിന് മുമ്പ് ഇൻബോക്സിൽ ലഭിച്ച ഇമെയിൽ സ്ഥിരീകരിക്കൂ."
         ));
-        setMode("signin");
       } else {
         const { data, error } = await client.auth.signInWithPassword({ email, password });
         if (error) throw error;
@@ -184,8 +186,14 @@
     } finally {
       emailSubmit.disabled = false;
       googleButton.disabled = false;
-      if (!recoveryMode) setMode(mode);
-      else emailSubmit.textContent = tr("UPDATE PASSWORD", "പാസ്‌വേഡ് പുതുക്കുക");
+      if (recoveryMode) {
+        emailSubmit.textContent = tr("UPDATE PASSWORD", "പാസ്‌വേഡ് പുതുക്കുക");
+      } else {
+        emailSubmit.textContent = tr(
+          mode === "signup" ? "CREATE ACCOUNT" : "SIGN IN WITH EMAIL",
+          mode === "signup" ? "അക്കൗണ്ട് സൃഷ്ടിക്കുക" : "ഇമെയിൽ ഉപയോഗിച്ച് സൈൻ ഇൻ"
+        );
+      }
     }
   }
   emailForm.addEventListener("submit", handleEmailSubmit);
