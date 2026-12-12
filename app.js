@@ -374,7 +374,7 @@
     updateTicker(rows, total);
 
     if (!rows.length || total === 0) {
-      resultsContent.innerHTML = '<div class="results-total"><span>TOTAL VOTES</span><strong>0</strong></div><p class="results-empty">No votes yet. Be the first to make a mark.</p>';
+      resultsContent.innerHTML = '<p class="results-empty">No votes yet. Be the first to make a mark.</p>';
       return;
     }
 
@@ -382,11 +382,10 @@
       const count = Number(row.vote_count || 0);
       const percent = Math.round((count / total) * 100);
       return '<div class="score-row"><div class="score-row-heading"><span><i class="score-index">0' + (index + 1) + '</i>' + escapeHtml(row.option_label || "Option") + '</span><strong>' + percent + '%</strong></div>' +
-        '<div class="score-track"><div class="score-fill" style="width:' + Math.max(0, Math.min(100, percent)) + '%"></div></div>' +
-        '<div class="score-subline"><span>' + count.toLocaleString("en-IN") + ' VOTES</span><span>' + percent + ' PERCENT</span></div></div>';
+        '<div class="score-track"><div class="score-fill" style="width:' + Math.max(0, Math.min(100, percent)) + '%"></div></div></div>';
     }).join("");
 
-    resultsContent.innerHTML = '<div class="results-total"><span>TOTAL VOTES RECORDED</span><strong>' + total.toLocaleString("en-IN") + '</strong></div>' + resultRows + '<p class="results-refresh">PUBLIC RESULTS · AUTO-REFRESH EVERY 20 SECONDS</p>';
+    resultsContent.innerHTML = resultRows + '<p class="results-refresh">PUBLIC RESULTS · AUTO-REFRESH EVERY 20 SECONDS</p>';
   }
 
   async function loadResults(pollId) {
