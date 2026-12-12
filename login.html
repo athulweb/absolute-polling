@@ -32,12 +32,30 @@
     <section class="login-card">
       <div class="login-kicker"><span class="eyebrow-square"></span> <span data-en="YOUR VOTE. YOUR CALL." data-ml="നിങ്ങളുടെ വോട്ട്. നിങ്ങളുടെ തീരുമാനം.">YOUR VOTE. YOUR CALL.</span></div>
       <h1><span data-en="ONE ACCOUNT." data-ml="ഒരു അക്കൗണ്ട്.">ONE ACCOUNT.</span><br><span data-en="ONE VOTE." data-ml="ഒരു വോട്ട്.">ONE VOTE.</span></h1>
-      <p class="login-description" data-en="Sign in with Google to participate. Your vote is counted privately; the overall results stay public." data-ml="പങ്കെടുക്കാൻ Google ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യൂ. നിങ്ങളുടെ വ്യക്തിഗത വോട്ട് രഹസ്യമായി സൂക്ഷിക്കും; ആകെ ഫലങ്ങൾ എല്ലാവർക്കും കാണാം.">Sign in with Google to participate. Your vote is counted privately; the overall results stay public.</p>
+      <p class="login-description" data-en="Sign in with Google or your email to participate. Your vote is counted privately; the overall results stay public." data-ml="പങ്കെടുക്കാൻ Google അല്ലെങ്കിൽ ഇമെയിൽ ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യൂ. നിങ്ങളുടെ വ്യക്തിഗത വോട്ട് രഹസ്യമായി സൂക്ഷിക്കും; ആകെ ഫലങ്ങൾ എല്ലാവർക്കും കാണാം.">Sign in with Google to participate. Your vote is counted privately; the overall results stay public.</p>
       <p id="login-selection" class="login-selection" hidden></p>
+      <div class="auth-tabs" role="tablist" aria-label="Email authentication">
+        <button class="auth-tab is-active" id="signin-tab" type="button" role="tab" aria-selected="true" data-en="SIGN IN" data-ml="സൈൻ ഇൻ">SIGN IN</button>
+        <button class="auth-tab" id="signup-tab" type="button" role="tab" aria-selected="false" data-en="CREATE ACCOUNT" data-ml="അക്കൗണ്ട് സൃഷ്ടിക്കുക">CREATE ACCOUNT</button>
+      </div>
+      <form id="email-auth-form" class="email-auth-form">
+        <label class="auth-label" for="email-input" data-en="EMAIL ADDRESS" data-ml="ഇമെയിൽ വിലാസം">EMAIL ADDRESS</label>
+        <input id="email-input" class="auth-input" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <label class="auth-label" for="password-input" data-en="PASSWORD" data-ml="പാസ്‌വേഡ്">PASSWORD</label>
+        <input id="password-input" class="auth-input" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required>
+        <div id="confirm-password-wrap" hidden>
+          <label class="auth-label" for="confirm-password-input" data-en="CONFIRM PASSWORD" data-ml="പാസ്‌വേഡ് വീണ്ടും നൽകുക">CONFIRM PASSWORD</label>
+          <input id="confirm-password-input" class="auth-input" type="password" autocomplete="new-password" minlength="8">
+        </div>
+        <button id="email-submit" class="email-submit" type="submit" disabled data-en="SIGN IN WITH EMAIL" data-ml="ഇമെയിൽ ഉപയോഗിച്ച് സൈൻ ഇൻ">SIGN IN WITH EMAIL</button>
+      </form>
+      <button id="forgot-password" class="forgot-password" type="button" data-en="Forgot password?" data-ml="പാസ്‌വേഡ് മറന്നോ?">Forgot password?</button>
+      <div class="auth-divider"><span data-en="OR CONTINUE WITH" data-ml="അല്ലെങ്കിൽ ഇതുപയോഗിച്ച് തുടരുക">OR CONTINUE WITH</span></div>
       <button id="google-login" class="google-button" type="button" disabled>
         <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.93c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.4 37.98 46.98 31.94 46.98 24.55z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.73-6c-2.14 1.45-4.89 2.3-8.17 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/><path fill="#FBBC05" d="M10.53 28.59a14.4 14.4 0 0 1 0-9.18l-7.98-6.19a23.9 23.9 0 0 0 0 21.56l7.98-6.19z"/><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/></svg>
         <span id="google-label" data-en="CONTINUE WITH GOOGLE" data-ml="GOOGLE ഉപയോഗിച്ച് തുടരുക">CONTINUE WITH GOOGLE</span>
       </button>
+      <p id="login-status" class="login-status" hidden role="status" aria-live="polite"></p>
       <p id="login-error" class="login-error" hidden role="alert"></p>
       <p class="login-footnote" data-en="Your account is used to enforce one vote per poll. Your individual vote is not shown publicly." data-ml="ഓരോ പോളിലും ഒരു വോട്ട് മാത്രമെന്ന് ഉറപ്പാക്കാൻ നിങ്ങളുടെ അക്കൗണ്ട് ഉപയോഗിക്കുന്നു. നിങ്ങളുടെ വ്യക്തിഗത വോട്ട് പൊതുവായി കാണിക്കില്ല.">Your account is used to enforce one vote per poll. Your individual vote is not shown publicly.</p>
     </section>
