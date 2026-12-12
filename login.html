@@ -42,10 +42,10 @@
         <label class="auth-label" for="email-input" data-en="EMAIL ADDRESS" data-ml="ഇമെയിൽ വിലാസം">EMAIL ADDRESS</label>
         <input id="email-input" class="auth-input" type="email" autocomplete="email" placeholder="you@example.com" required>
         <label class="auth-label" for="password-input" data-en="PASSWORD" data-ml="പാസ്‌വേഡ്">PASSWORD</label>
-        <div class="password-field"><input id="password-input" class="auth-input" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required><button class="password-toggle" type="button" data-target="password-input" aria-label="Show password" aria-pressed="false">SHOW</button></div>
+        <div class="password-field"><input id="password-input" class="auth-input" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required><button class="password-toggle" type="button" data-target="password-input" aria-label="Show password" aria-pressed="false"><svg class="eye-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
         <div id="confirm-password-wrap" hidden>
           <label class="auth-label" for="confirm-password-input" data-en="CONFIRM PASSWORD" data-ml="പാസ്‌വേഡ് വീണ്ടും നൽകുക">CONFIRM PASSWORD</label>
-          <div class="password-field"><input id="confirm-password-input" class="auth-input" type="password" autocomplete="new-password" minlength="8"><button class="password-toggle" type="button" data-target="confirm-password-input" aria-label="Show confirm password" aria-pressed="false">SHOW</button></div>
+          <div class="password-field"><input id="confirm-password-input" class="auth-input" type="password" autocomplete="new-password" minlength="8"><button class="password-toggle" type="button" data-target="confirm-password-input" aria-label="Show confirm password" aria-pressed="false"><svg class="eye-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
         </div>
         <button id="email-submit" class="email-submit" type="submit" disabled data-en="SIGN IN WITH EMAIL" data-ml="ഇമെയിൽ ഉപയോഗിച്ച് സൈൻ ഇൻ">SIGN IN WITH EMAIL</button>
       </form>
@@ -69,7 +69,7 @@
         if (!field) return;
         const show = field.type === "password";
         field.type = show ? "text" : "password";
-        button.textContent = show ? "HIDE" : "SHOW";
+        button.innerHTML = show ? '<svg class="eye-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-3.1 3.8M6.2 6.2C3.5 8.1 2 12 2 12s3.6 7 10 7a10 10 0 0 0 4-.8"/></svg>' : '<svg class="eye-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
         button.setAttribute("aria-label", `${show ? "Hide" : "Show"} password`);
         button.setAttribute("aria-pressed", String(show));
       });
