@@ -416,3 +416,7 @@ html[lang="ml"] .about-card-copy > p:not(.about-eyebrow) { font-size:.9rem; }
 .password-field .auth-input { padding-right:70px; }
 .password-toggle { position:absolute; top:50%; right:12px; transform:translateY(-50%); padding:7px 2px; border:0; background:transparent; color:var(--red); font:700 .62rem "Space Grotesk",sans-serif; letter-spacing:.04em; cursor:pointer; }
 .password-toggle:focus-visible { outline:2px solid var(--red); outline-offset:3px; }
+
+.password-toggle { width:36px; height:36px; display:grid; place-items:center; right:7px; padding:0; border-radius:50%; color:#766e61; transition:background .18s ease,color .18s ease; }
+.password-toggle:hover { background:#f0e8d8; color:var(--red); }
+.eye-icon { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
