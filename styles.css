@@ -389,3 +389,5 @@ html[lang="ml"] .about-card-copy > p:not(.about-eyebrow) { font-size:.9rem; }
   .about-fact span { font-size:.46rem; }
   .about-kicker { font-size:.48rem; text-align:right; }
 }
+
+.login-language-toggle { align-self:flex-end; margin-bottom:-10px; }
