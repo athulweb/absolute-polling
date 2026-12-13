@@ -15,6 +15,15 @@
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
   });
 
+  // Signed-in administrators are routed straight to the control center.
+  // Everyone else continues to use this public customer page.
+  client.auth.getSession().then(async ({ data, error }) => {
+    const user = data?.session?.user;
+    if (error || !user || user.is_anonymous) return;
+    const { error: accessError } = await client.rpc("get_admin_dashboard_stats");
+    if (!accessError) location.replace("/admin.html");
+  }).catch(() => {});
+
   const $ = (selector) => document.querySelector(selector);
   const pollCount = $("#poll-count");
   const pollSwitcher = $("#poll-switcher");
