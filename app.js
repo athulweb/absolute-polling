@@ -128,9 +128,19 @@
   }
 
   function renderAccount() {
-    if (!currentUser || currentUser.is_anonymous) {
-      const label = currentUser ? tr("GUEST SESSION", "അതിഥി സെഷൻ") : tr("READY TO VOTE", "വോട്ട് ചെയ്യാൻ തയ്യാറാണ്");
-      accountArea.innerHTML = '<span class="account-status"><i></i> ' + label + '</span><button class="account-button" id="sign-in" type="button">' + tr("LOGIN ↗", "ലോഗിൻ ↗") + '</button>';
+    if (currentUser?.is_anonymous) {
+      const guestLabel = tr("GUEST SESSION · 1 VOTE", "അതിഥി സെഷൻ · 1 വോട്ട്");
+      accountArea.innerHTML = '<span class="account-status"><i></i> ' + guestLabel + '</span>' +
+        (alreadyVoted ? '' : '<button class="account-button" id="sign-in" type="button">' + tr("LOGIN ↗", "ലോഗിൻ ↗") + '</button>');
+      const signInButton = $("#sign-in");
+      if (signInButton) signInButton.addEventListener("click", () => {
+        location.href = loginUrl(makeNextPath(currentPoll, null));
+      });
+      return;
+    }
+
+    if (!currentUser) {
+      accountArea.innerHTML = '<span class="account-status"><i></i> ' + tr("READY TO VOTE", "വോട്ട് ചെയ്യാൻ തയ്യാറാണ്") + '</span><button class="account-button" id="sign-in" type="button">' + tr("LOGIN ↗", "ലോഗിൻ ↗") + '</button>';
       $("#sign-in").addEventListener("click", () => {
         location.href = loginUrl(makeNextPath(currentPoll, null));
       });
@@ -138,7 +148,7 @@
     }
 
     const email = escapeHtml(currentUser.email || "Signed in");
-    accountArea.innerHTML = '<span class="account-status is-signed-in"><i></i> ' + tr("SIGNED IN · 2 VOTES", "ലോഗിൻ ചെയ്തു · 2 വോട്ട്") + '</span><span class="account-email" title="' + email + '">' + email + '</span><button class="account-button" id="sign-out" type="button">' + tr("SIGN OUT", "സൈൻ ഔട്ട്") + '</button>';
+    accountArea.innerHTML = '<span class="account-status is-signed-in"><i></i> ' + tr("SIGNED IN · 2 VOTE POINTS", "ലോഗിൻ ചെയ്തു · 2 വോട്ട് പോയിന്റ്") + '</span><span class="account-email" title="' + email + '">' + email + '</span><button class="account-button" id="sign-out" type="button">' + tr("SIGN OUT", "സൈൻ ഔട്ട്") + '</button>';
     $("#sign-out").addEventListener("click", signOut);
   }
 
@@ -299,6 +309,7 @@
     const notStarted = poll.starts_at && now < new Date(poll.starts_at).getTime();
     const ended = poll.ends_at && now >= new Date(poll.ends_at).getTime();
     alreadyVoted = poll.status === "closed" || Boolean(votedResult.data) || Boolean(ended) || Boolean(notStarted);
+    renderAccount();
     if (poll.status === "closed" || ended) showNotice(tr("Voting is closed. The final public results are below.", "വോട്ടെടുപ്പ് അവസാനിച്ചു. അന്തിമ പൊതുഫലങ്ങൾ താഴെ കാണാം."));
     else if (notStarted) showNotice(tr("Voting has not started yet. You can still view the public results below.", "വോട്ടെടുപ്പ് ഇതുവരെ ആരംഭിച്ചിട്ടില്ല. പൊതുഫലങ്ങൾ താഴെ കാണാം."));
     else if (currentUser && Boolean(votedResult.data)) showNotice(tr("Your vote is already recorded. Thanks for participating!", "നിങ്ങളുടെ വോട്ട് രേഖപ്പെടുത്തിയിട്ടുണ്ട്. പങ്കെടുത്തതിന് നന്ദി!"));
