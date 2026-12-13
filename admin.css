@@ -82,3 +82,6 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(37,134,194,.45);outl
  .sidebar{box-shadow:15px 0 35px rgba(35,67,92,.14)}
  .metric-card,.panel,.mini-metric{box-shadow:5px 5px 13px rgba(42,78,105,.05),-4px -4px 12px #fff}
 }
+
+.country-code{font-size:19px;line-height:1;background:transparent;padding:0;display:grid;place-items:center}
+.country-meta{margin-top:3px;color:#8294a5;font-size:9px}
