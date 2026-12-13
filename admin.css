@@ -91,3 +91,6 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(37,134,194,.45);outl
 .country-meta{margin-top:3px;color:#8497a8;font-size:9px;line-height:1.4}
 .country-row{align-items:center}
 @media(max-width:760px){.country-meta{font-size:8px}}
+
+/* Respect the hidden attribute on the analytics loader. */
+.loading-state[hidden]{display:none!important}
