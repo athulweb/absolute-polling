@@ -386,15 +386,17 @@
       if (voted) {
         alreadyVoted = true;
         pendingOptionId = "";
+        renderAccount();
         renderCandidates(currentOptions);
         showNotice(tr("This guest account has already voted in this poll.", "ഈ അതിഥി അക്കൗണ്ടിൽ നിന്ന് ഇതിനകം വോട്ട് രേഖപ്പെടുത്തിയിട്ടുണ്ട്."));
         return;
       }
       requestVoteConfirmation(optionId);
     } catch (error) {
-      showError(String(error?.message || "").toLowerCase().includes("anonymous")
-        ? tr("Guest voting is not enabled yet. The project owner needs to enable Anonymous Sign-Ins in Supabase Auth settings.", "Guest voting ഇതുവരെ പ്രവർത്തനക്ഷമമാക്കിയിട്ടില്ല. Supabase Auth settings-ൽ Anonymous Sign-Ins enable ചെയ്യണം.")
-        : tr("Could not start guest voting. Please try again.", "Guest voting ആരംഭിക്കാനായില്ല. വീണ്ടും ശ്രമിക്കൂ."));
+      showError(tr(
+        "Could not start guest voting. If this is the first setup, enable Anonymous Sign-Ins in Supabase Auth settings, then try again.",
+        "Guest voting ആരംഭിക്കാനായില്ല. ആദ്യമായി സജ്ജീകരിക്കുകയാണെങ്കിൽ Supabase Auth settings-ൽ Anonymous Sign-Ins enable ചെയ്ത ശേഷം വീണ്ടും ശ്രമിക്കൂ."
+      ));
     } finally {
       guestButton.disabled = false;
       guestButton.textContent = tr("CONTINUE AS GUEST · 1 VOTE", "GUEST ആയി തുടരുക · 1 വോട്ട്");
@@ -430,6 +432,7 @@
       if (String(error.code) === "23505" || String(error.message || "").toLowerCase().includes("already voted")) {
         alreadyVoted = true;
         pendingOptionId = "";
+        renderAccount();
         if (confirmDialog.open) confirmDialog.close();
         renderCandidates(currentOptions);
         showNotice("This account has already voted in this poll.");
@@ -442,6 +445,7 @@
 
     alreadyVoted = true;
     pendingOptionId = "";
+    renderAccount();
     if (confirmDialog.open) confirmDialog.close();
     renderCandidates(currentOptions);
     showNotice(tr("Your vote has been recorded. The public scoreboard is updating now.", "നിങ്ങളുടെ വോട്ട് രേഖപ്പെടുത്തി. പൊതുഫലം ഇപ്പോൾ പുതുക്കുന്നു."));
