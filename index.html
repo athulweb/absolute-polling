@@ -91,7 +91,7 @@
         <div id="candidate-grid" class="candidate-grid" aria-live="polite">
           <div class="loading-card"><span class="spinner"></span> Getting the candidates ready…</div>
         </div>
-        <div class="vote-footnote"><span>↳</span> <span data-en="TAP A CARD TO PARTICIPATE. YOU CAN ONLY VOTE ONCE PER ACCOUNT." data-ml="പങ്കെടുക്കാൻ ഒരു കാർഡ് തിരഞ്ഞെടുക്കൂ. ഓരോ അക്കൗണ്ടിലും ഒരു വോട്ട് മാത്രം.">TAP A CARD TO PARTICIPATE. YOU CAN ONLY VOTE ONCE PER ACCOUNT.</span></div>
+        <div class="vote-footnote"><span>↳</span> <span data-en="TAP A CARD, THEN CHOOSE GUEST OR LOGIN. ONE SUBMISSION PER ACCOUNT." data-ml="ഒരു കാർഡ് തിരഞ്ഞെടുക്കൂ; ശേഷം Guest അല്ലെങ്കിൽ Login തിരഞ്ഞെടുക്കൂ. ഓരോ അക്കൗണ്ടിലും ഒരു വോട്ട് മാത്രം.">TAP A CARD, THEN CHOOSE GUEST OR LOGIN. ONE SUBMISSION PER ACCOUNT.</span></div>
       </section>
 
 
@@ -168,6 +168,20 @@
       <div class="image-credits">The application is created by 2 teenage coders, <a href="https://athulvinod.pages.dev/" target="_blank" rel="noopener">Athul vinod .M</a> and — <a href="https://aflahha.vercel.app/" target="_blank" rel="noopener">Aflah</a> .</div>
     </footer>
   </div>
+
+  <dialog id="auth-choice-dialog" class="confirm-dialog" aria-labelledby="auth-choice-title">
+    <form method="dialog" class="dialog-form">
+      <div class="dialog-topline"><span data-en="CHOOSE YOUR VOTING METHOD" data-ml="വോട്ടിംഗ് രീതി തിരഞ്ഞെടുക്കൂ">CHOOSE YOUR VOTING METHOD</span><button class="dialog-close" value="cancel" aria-label="Close voting options">×</button></div>
+      <p class="micro-label" data-en="YOUR CHOICE IS READY" data-ml="നിങ്ങളുടെ തിരഞ്ഞെടുപ്പ് തയ്യാറാണ്">YOUR CHOICE IS READY</p>
+      <h2 id="auth-choice-title" data-en="HOW WILL YOU VOTE?" data-ml="എങ്ങനെ വോട്ട് ചെയ്യും?">HOW WILL YOU VOTE?</h2>
+      <p class="dialog-copy" id="auth-choice-copy">Choose how you want your vote to count.</p>
+      <div class="dialog-actions">
+        <button class="button button-primary" id="login-vote" type="button" data-en="LOGIN · 2 VOTE POINTS ↗" data-ml="ലോഗിൻ · 2 വോട്ട് പോയിന്റ് ↗">LOGIN · 2 VOTE POINTS ↗</button>
+        <button class="button button-secondary" id="guest-vote" type="button" data-en="CONTINUE AS GUEST · 1 VOTE" data-ml="GUEST ആയി തുടരുക · 1 വോട്ട്">CONTINUE AS GUEST · 1 VOTE</button>
+      </div>
+      <p class="dialog-copy" data-en="One vote per account. Guest sessions may be lost if browser data is cleared." data-ml="ഓരോ അക്കൗണ്ടിലും ഒരു വോട്ട് മാത്രം. Browser data clear ചെയ്താൽ Guest session നഷ്ടപ്പെടാം.">One vote per account. Guest sessions may be lost if browser data is cleared.</p>
+    </form>
+  </dialog>
 
   <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-title">
     <form method="dialog" class="dialog-form">
