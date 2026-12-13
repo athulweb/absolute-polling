@@ -71,6 +71,40 @@
   let resultsTimer = null;
   let resultsLoading = false;
 
+  let countryCodePromise = null;
+  let activityTimer = null;
+
+  function getCountryCode() {
+    if (!countryCodePromise) {
+      countryCodePromise = fetch("/cdn-cgi/trace", { cache: "no-store" })
+        .then((response) => response.ok ? response.text() : "")
+        .then((text) => {
+          const match = text.match(/^loc=([A-Z]{2})$/m);
+          return match ? match[1] : null;
+        })
+        .catch(() => null);
+    }
+    return countryCodePromise;
+  }
+
+  function getActivitySessionId() {
+    let id = localStorage.getItem("ap-activity-session");
+    if (!id) {
+      id = crypto.randomUUID();
+      localStorage.setItem("ap-activity-session", id);
+    }
+    return id;
+  }
+
+  async function trackActivity() {
+    const country = await getCountryCode();
+    const { error } = await client.rpc("track_site_activity", {
+      p_session_id: getActivitySessionId(),
+      p_country_code: country
+    });
+    if (error) console.warn("Activity tracking unavailable:", error.message);
+  }
+
   $("#year").textContent = new Date().getFullYear();
   applyLanguage();
   $("#language-toggle").addEventListener("click", () => {
@@ -419,9 +453,11 @@
     confirmButton.disabled = true;
     confirmButton.innerHTML = tr("SUBMITTING…", "സമർപ്പിക്കുന്നു…");
 
+    const voteCountry = await getCountryCode();
     const { error } = await client.rpc("submit_vote", {
       p_poll_id: currentPoll.id,
-      p_option_id: pendingOptionId
+      p_option_id: pendingOptionId,
+      p_country_code: voteCountry
     });
 
     submitting = false;
@@ -528,6 +564,12 @@
     if (error) showError("Your sign-in status could not be checked. Please refresh the page.");
     currentUser = data.session ? data.session.user : null;
     renderAccount();
+
+    await trackActivity();
+    if (activityTimer) clearInterval(activityTimer);
+    activityTimer = setInterval(() => {
+      if (!document.hidden) trackActivity();
+    }, 60000);
 
     const polls = await loadPollCards();
     if (!polls.length) return;
