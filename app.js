@@ -25,6 +25,7 @@
   const notice = $("#notice");
   const errorBox = $("#error");
   const confirmDialog = $("#confirm-dialog");
+  const authChoiceDialog = $("#auth-choice-dialog");
   const confirmButton = $("#confirm-vote");
 
   const ART = {
@@ -127,14 +128,17 @@
   }
 
   function renderAccount() {
-    if (!currentUser) {
-      accountArea.innerHTML = '<span class="account-status"><i></i> ' + tr("GUEST MODE", "അതിഥി") + '</span><button class="account-button" id="sign-in" type="button">' + tr("SIGN IN ↗", "സൈൻ ഇൻ ↗") + '</button>';
-      $("#sign-in").addEventListener("click", startParticipation);
+    if (!currentUser || currentUser.is_anonymous) {
+      const label = currentUser ? tr("GUEST SESSION", "അതിഥി സെഷൻ") : tr("READY TO VOTE", "വോട്ട് ചെയ്യാൻ തയ്യാറാണ്");
+      accountArea.innerHTML = '<span class="account-status"><i></i> ' + label + '</span><button class="account-button" id="sign-in" type="button">' + tr("LOGIN ↗", "ലോഗിൻ ↗") + '</button>';
+      $("#sign-in").addEventListener("click", () => {
+        location.href = loginUrl(makeNextPath(currentPoll, null));
+      });
       return;
     }
 
     const email = escapeHtml(currentUser.email || "Signed in");
-    accountArea.innerHTML = '<span class="account-status is-signed-in"><i></i> ' + tr("SIGNED IN", "സൈൻ ഇൻ ചെയ്തു") + '</span><span class="account-email" title="' + email + '">' + email + '</span><button class="account-button" id="sign-out" type="button">' + tr("SIGN OUT", "സൈൻ ഔട്ട്") + '</button>';
+    accountArea.innerHTML = '<span class="account-status is-signed-in"><i></i> ' + tr("SIGNED IN · 2 VOTES", "ലോഗിൻ ചെയ്തു · 2 വോട്ട്") + '</span><span class="account-email" title="' + email + '">' + email + '</span><button class="account-button" id="sign-out" type="button">' + tr("SIGN OUT", "സൈൻ ഔട്ട്") + '</button>';
     $("#sign-out").addEventListener("click", signOut);
   }
 
@@ -154,12 +158,11 @@
 
   function startParticipation() {
     clearMessages();
-    if (!currentUser) {
-      location.href = loginUrl(makeNextPath(currentPoll, null));
-      return;
-    }
     scrollTo("#vote-section");
-    showNotice(tr("You're signed in. Choose a candidate card to review and confirm your vote.", "നിങ്ങൾ സൈൻ ഇൻ ചെയ്തിട്ടുണ്ട്. ഒരു സ്ഥാനാർഥിയെ തിരഞ്ഞെടുത്ത് വോട്ട് സ്ഥിരീകരിക്കൂ."));
+    showNotice(tr(
+      "Choose a candidate. You can continue as a guest (1 vote point) or log in (2 vote points).",
+      "ഒരു സ്ഥാനാർഥിയെ തിരഞ്ഞെടുക്കൂ. അതിഥിയായി (1 പോയിന്റ്) അല്ലെങ്കിൽ ലോഗിൻ ചെയ്ത് (2 പോയിന്റ്) തുടരാം."
+    ));
   }
 
   function updatePollSwitcher() {
@@ -299,7 +302,8 @@
     if (poll.status === "closed" || ended) showNotice(tr("Voting is closed. The final public results are below.", "വോട്ടെടുപ്പ് അവസാനിച്ചു. അന്തിമ പൊതുഫലങ്ങൾ താഴെ കാണാം."));
     else if (notStarted) showNotice(tr("Voting has not started yet. You can still view the public results below.", "വോട്ടെടുപ്പ് ഇതുവരെ ആരംഭിച്ചിട്ടില്ല. പൊതുഫലങ്ങൾ താഴെ കാണാം."));
     else if (currentUser && Boolean(votedResult.data)) showNotice(tr("Your vote is already recorded. Thanks for participating!", "നിങ്ങളുടെ വോട്ട് രേഖപ്പെടുത്തിയിട്ടുണ്ട്. പങ്കെടുത്തതിന് നന്ദി!"));
-    else if (!currentUser) showNotice(tr("Viewing as a guest. Public results are open to everyone; sign in when you're ready to vote.", "നിങ്ങൾ അതിഥിയായി കാണുകയാണ്. പൊതുഫലങ്ങൾ എല്ലാവർക്കും കാണാം; വോട്ട് ചെയ്യാൻ സൈൻ ഇൻ ചെയ്യൂ."));
+    else if (currentUser?.is_anonymous) showNotice(tr("Guest session active. One guest vote is available for this account.", "അതിഥി സെഷൻ സജീവമാണ്. ഈ അക്കൗണ്ടിൽ നിന്ന് ഒരു വോട്ട് രേഖപ്പെടുത്താം."));
+    else if (!currentUser) showNotice(tr("Viewing without an account. Choose a candidate, then select Guest or Login.", "അക്കൗണ്ട് ഇല്ലാതെ കാണുകയാണ്. ഒരു സ്ഥാനാർഥിയെ തിരഞ്ഞെടുത്ത് Guest അല്ലെങ്കിൽ Login തിരഞ്ഞെടുക്കൂ."));
 
     const expectedLabels = new Set(["washington", "ezhuthachan"]);
     const loadedOptions = optionsResult.data || [];
@@ -333,11 +337,57 @@
     }
 
     if (!currentUser) {
-      location.href = loginUrl(makeNextPath(currentPoll, option));
+      pendingOptionId = optionId;
+      $("#auth-choice-copy").textContent = tr(
+        "Your choice: " + option.label + ". Log in for 2 vote points, or continue as a guest for 1 vote point.",
+        "നിങ്ങളുടെ തിരഞ്ഞെടുപ്പ്: " + option.label + ". ലോഗിൻ ചെയ്താൽ 2 പോയിന്റ്, Guest ആയി തുടർന്നാൽ 1 പോയിന്റ്."
+      );
+      if (typeof authChoiceDialog.showModal === "function") authChoiceDialog.showModal();
+      else location.href = loginUrl(makeNextPath(currentPoll, option));
       return;
     }
 
     requestVoteConfirmation(optionId);
+  }
+
+  async function continueAsGuest() {
+    if (!pendingOptionId || !currentPoll) return;
+    const optionId = pendingOptionId;
+    const guestButton = $("#guest-vote");
+    guestButton.disabled = true;
+    guestButton.textContent = tr("CREATING GUEST SESSION…", "അതിഥി സെഷൻ സൃഷ്ടിക്കുന്നു…");
+    try {
+      if (!currentUser || !currentUser.is_anonymous) {
+        const { data, error } = await client.auth.signInAnonymously();
+        if (error) throw error;
+        currentUser = data.user || data.session?.user || null;
+      }
+      if (!currentUser?.is_anonymous) {
+        throw new Error("Guest session could not be created. Please try again.");
+      }
+      renderAccount();
+      if (authChoiceDialog.open) authChoiceDialog.close();
+
+      const { data: voted, error: votedError } = await client.rpc("has_user_voted", {
+        p_poll_id: currentPoll.id
+      });
+      if (votedError) throw votedError;
+      if (voted) {
+        alreadyVoted = true;
+        pendingOptionId = "";
+        renderCandidates(currentOptions);
+        showNotice(tr("This guest account has already voted in this poll.", "ഈ അതിഥി അക്കൗണ്ടിൽ നിന്ന് ഇതിനകം വോട്ട് രേഖപ്പെടുത്തിയിട്ടുണ്ട്."));
+        return;
+      }
+      requestVoteConfirmation(optionId);
+    } catch (error) {
+      showError(String(error?.message || "").toLowerCase().includes("anonymous")
+        ? tr("Guest voting is not enabled yet. The project owner needs to enable Anonymous Sign-Ins in Supabase Auth settings.", "Guest voting ഇതുവരെ പ്രവർത്തനക്ഷമമാക്കിയിട്ടില്ല. Supabase Auth settings-ൽ Anonymous Sign-Ins enable ചെയ്യണം.")
+        : tr("Could not start guest voting. Please try again.", "Guest voting ആരംഭിക്കാനായില്ല. വീണ്ടും ശ്രമിക്കൂ."));
+    } finally {
+      guestButton.disabled = false;
+      guestButton.textContent = tr("CONTINUE AS GUEST · 1 VOTE", "GUEST ആയി തുടരുക · 1 വോട്ട്");
+    }
   }
 
   function requestVoteConfirmation(optionId) {
@@ -480,6 +530,13 @@
   }
 
   confirmButton.addEventListener("click", submitVote);
+  $("#guest-vote").addEventListener("click", continueAsGuest);
+  $("#login-vote").addEventListener("click", () => {
+    const option = currentOptions.find((item) => item.id === pendingOptionId);
+    if (!option || !currentPoll) return;
+    if (authChoiceDialog.open) authChoiceDialog.close();
+    location.href = loginUrl(makeNextPath(currentPoll, option));
+  });
   $("#participate-button").addEventListener("click", startParticipation);
   $("#participate-link").addEventListener("click", (event) => {
     event.preventDefault();
