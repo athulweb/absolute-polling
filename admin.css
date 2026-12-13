@@ -101,3 +101,114 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(37,134,194,.45);outl
 
 /* Voting activity spans the full content width after removing Visitor Activity. */
 .content-grid{grid-template-columns:minmax(0,1fr)}
+
+
+/* Neo-brutalism admin redesign */
+:root{
+  color-scheme:light;
+  --bg:#f7f5ef;
+  --panel:#fffefa;
+  --line:#171717;
+  --text:#171717;
+  --muted:#5d5b55;
+  --green:#b7f34a;
+  --orange:#ffbd59;
+}
+html,body{background:var(--bg);color:var(--text)}
+.sidebar{
+  background:#fffefa;
+  border-right:2px solid #171717;
+  box-shadow:5px 0 0 #171717;
+}
+.admin-brand{color:#171717}
+.brand-mark{
+  background:#b7f34a;color:#171717;border:2px solid #171717;
+  border-radius:4px;box-shadow:3px 3px 0 #171717;
+}
+.brand-mark span,.topbar h1 span{color:#1769ff}
+.side-label,.eyebrow,.admin-brand small{color:#5d5b55}
+.side-link{
+  color:#171717;border:2px solid transparent;border-radius:4px;
+  font-weight:700;transition:transform .12s,background .12s,box-shadow .12s;
+}
+.side-link:hover,.side-link.active{
+  background:#b7f34a;color:#171717;border:2px solid #171717;
+  box-shadow:3px 3px 0 #171717;transform:translate(-1px,-1px);
+}
+.secure-note{
+  background:#fffefa;border:2px solid #171717;border-radius:4px;
+  box-shadow:3px 3px 0 #171717;
+}
+.secure-note b,.secure-note small,.back-link{color:#171717}
+.secure-dot,.live-indicator i{background:#159b72;box-shadow:0 0 0 2px #171717}
+.topbar{border-bottom:2px solid #171717}
+.topbar h1,.welcome-row h2,.panel-heading h3{color:#171717}
+.live-indicator{color:#137c57}
+.admin-avatar{
+  background:#1769ff;color:white;border:2px solid #171717;
+  border-radius:4px;box-shadow:2px 2px 0 #171717;
+}
+.admin-email,.muted,.refresh-wrap{color:#5d5b55}
+.section-kicker,.welcome-row h2 em{color:#1769ff}
+.refresh-button,.mobile-menu{
+  background:#b7f34a;color:#171717;border:2px solid #171717;
+  border-radius:4px;box-shadow:4px 4px 0 #171717;font-weight:800;
+  transition:transform .12s,box-shadow .12s;
+}
+.refresh-button:hover,.mobile-menu:hover{background:#a5e936}
+.refresh-button:active,.mobile-menu:active{
+  transform:translate(3px,3px);box-shadow:1px 1px 0 #171717;
+}
+.metric-card,.panel,.mini-metric{
+  background:#fffefa;border:2px solid #171717;border-radius:4px;
+  box-shadow:5px 5px 0 #171717;
+}
+.metric-card{min-height:143px}
+.metric-primary{background:#dceaff;border-color:#171717}
+.metric-top,.metric-card>small,.mini-metric span,.mini-metric small{color:#5d5b55}
+.metric-icon{color:#1769ff}
+.metric-card>strong,.mini-metric strong,.audience-stat strong{color:#171717}
+.mini-icon{border:2px solid #171717;border-radius:4px}
+.mini-icon.guest{background:#ffdf9e;color:#171717}
+.mini-icon.logged{background:#b7f34a;color:#171717}
+.mini-icon.accounts{background:#dceaff;color:#171717}
+.mini-share{color:#137c57}
+.panel-tag{
+  background:#fffefa;color:#171717;border:2px solid #171717;
+  border-radius:3px;font-weight:800;
+}
+.chart-legend,.chart-axis{color:#5d5b55}
+.legend-dot{background:#1769ff}
+.legend-dot.weighted{background:#159b72}
+.bar-chart{border-bottom:2px solid #171717}
+.bar{background:#1769ff;border:1px solid #171717;border-radius:0}
+.bar.weighted{background:#b7f34a}
+.country-columns h4{color:#5d5b55}
+.country-code{
+  background:#dceaff;color:#171717;border:2px solid #171717;
+  border-radius:3px;
+}
+.country-name,.country-value{color:#171717}
+.country-track{background:#e8e5dc;border:1px solid #171717;border-radius:0}
+.country-track i{background:#1769ff;border-radius:0}
+th{color:#171717;border-bottom:2px solid #171717}
+td{color:#292929;border-bottom:1px solid #c9c5bb}
+.status-pill,.type-pill{border:1.5px solid #171717;border-radius:3px;color:#171717}
+.status-pill.published,.type-pill.logged{background:#b7f34a;color:#171717}
+.status-pill.closed{background:#ffdf9e;color:#171717}
+.status-pill.draft{background:#e8e5dc;color:#171717}
+.type-pill{background:#dceaff}
+.error-banner{
+  background:#ffe0dc;color:#171717;border:2px solid #171717;
+  border-radius:4px;box-shadow:4px 4px 0 #171717;
+}
+.loading-state{color:#5d5b55}
+.loading-state b{color:#171717}
+.loader{border-color:#d8d4ca;border-top-color:#1769ff}
+.empty-state,.empty-chart,.privacy-note{color:#5d5b55}
+.dashboard-footer{color:#5d5b55;border-top:1px solid #171717}
+button:focus-visible,a:focus-visible{outline:3px solid #1769ff;outline-offset:3px}
+@media(max-width:760px){
+  .sidebar{box-shadow:5px 0 0 #171717}
+  .metric-card,.panel,.mini-metric{box-shadow:4px 4px 0 #171717}
+}
