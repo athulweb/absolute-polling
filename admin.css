@@ -94,3 +94,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(37,134,194,.45);outl
 
 /* Respect the hidden attribute on the analytics loader. */
 .loading-state[hidden]{display:none!important}
+
+/* Three overview cards after removing the redundant Total polls metric. */
+.metric-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
